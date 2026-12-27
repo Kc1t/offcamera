@@ -7,6 +7,10 @@ description: Transforme um assunto em vídeo narrado sem rosto com Fish Audio S3
 
 A IA usa esta pasta como base, em qualquer agente de código. A voz da Fish conduz a montagem: emoção, várias vozes em uma chamada e tempo de cada palavra. Não depende de comandos privados de um fornecedor de IA. Guarde cada produção em sua própria pasta, sem substituir os exemplos. Consulte [README.md](README.md) para instalação e comandos.
 
+## Pedido curto
+
+Se a pessoa passar só o assunto, não faça perguntas: use os padrões e diga quais escolheu. Padrão: 40 segundos, formato pela tabela abaixo, vozes `narrador` e, se houver conversa, `segunda`. Pare uma vez só, antes de gerar a narração: mostre o roteiro, as vozes e o custo do `--seco`, e espere o ok. Se algo da instalação falhar, rode `npm run checar` e repasse a orientação dele em linguagem simples.
+
 ## 1. Escolher o formato
 
 Respeite o formato pedido. Se faltar, escolha pelo assunto e informe a escolha:
@@ -35,10 +39,10 @@ Números por extenso facilitam o alinhamento. Use falas curtas e naturais. Uma p
 
 ## 4. Narrar com a Fish
 
-Escolha os IDs na biblioteca da Fish e associe-os à ordem dos falantes. Comece pela simulação:
+As vozes prontas estão em [voz/vozes.json](voz/vozes.json) e entram pelo nome, na ordem dos falantes. Sem `--vozes`, vale `narrador,segunda`; com três ou mais falantes, escolha todas. Um ID da biblioteca da Fish também serve. Comece pela simulação:
 
 ```sh
-node voz/narrar.mjs projeto/roteiro.txt --vozes id0,id1 --velocidade 1.1 --saida projeto/voiceover.mp3 --seco
+node voz/narrar.mjs projeto/roteiro.txt --vozes narrador,segunda --velocidade 1.1 --saida projeto/voiceover.mp3 --seco
 ```
 
 `--voz` é apelido de `--vozes`. O padrão é S3 Pro. `--velocidade` usa `prosody.speed`, de 0,5 a 2, documentado pela Fish. Não divida os timestamps novamente: eles pertencem ao áudio retornado. Confirme texto, vozes e custo antes da geração real, respeitando a autorização de gastos da pessoa. Para gerar, retire `--seco`; a chave vem de `FISH_API_KEY` no ambiente ou do `.env` da raiz. Nunca imprima ou copie a chave.

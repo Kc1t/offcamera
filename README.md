@@ -1,50 +1,95 @@
 # Canal dark
 
-Transforme um assunto em vídeo sem rosto narrado pelo S3 Pro da [Fish Audio](https://fish.audio/). A voz é o centro da edição: várias vozes em uma chamada, direção emocional, velocidade e cenas presas ao tempo de cada palavra.
+Você passa um assunto e a sua IA entrega um vídeo narrado, sem rosto e sem gravar nada. A voz é o S3 Pro da [Fish Audio](https://fish.audio/), e cada cena entra na palavra certa da fala.
 
-Inclui explicativo 16:9 com serifa e água, quadro de investigação 9:16 e 16:9, mapa de satélite e iceberg. Funciona com qualquer IA de código que leia arquivos e execute Node.js, incluindo Claude Code, Codex, Gemini CLI e Cursor. Não exige um plugin específico do agente.
+Funciona no Claude Code, no Codex, no Gemini CLI, no Cursor e em qualquer IA de código que leia arquivos.
 
-## Instalação
+## Comece aqui
 
-Copie a pasta inteira, mantendo motores, fontes e exemplos juntos. Tenha Node.js 22+ e npm. Na pasta copiada:
+Você precisa do [Node.js 22 ou mais novo](https://nodejs.org) e do [Git](https://git-scm.com/downloads).
+
+**1. Baixe a skill**
+
+Windows (PowerShell):
+
+```powershell
+git clone https://github.com/Kc1t/canal-dark.git "$HOME\.claude\skills\canal-dark"
+cd "$HOME\.claude\skills\canal-dark"
+```
+
+Mac e Linux:
+
+```sh
+git clone https://github.com/Kc1t/canal-dark.git ~/.claude/skills/canal-dark
+cd ~/.claude/skills/canal-dark
+```
+
+**2. Instale**
 
 ```sh
 npm install
 npx playwright install chromium
 ```
 
-Se já tiver navegadores Playwright, configure `PLAYWRIGHT_BROWSERS_PATH` para sua cache. Opcionalmente, `CHROMIUM` ou `CHROMIUM_EXECUTABLE_PATH` aponta para um executável compatível. FFmpeg só é necessário para cortar áudio, calcular envelope, usar Whisper ou exportar MP4. Python 3.10+ é opcional, com dependências em `voz/requirements.txt`.
+**3. Veja os exemplos, ainda sem chave**
 
-| Agente | Como usar |
+```sh
+npm run exemplo
+```
+
+O navegador abre com cinco vídeos prontos. Espaço toca e pausa. Para fechar, use Ctrl+C no terminal.
+
+**4. Coloque a sua chave da Fish**
+
+Crie a chave em [fish.audio/app/developers/api-keys](https://fish.audio/app/developers/api-keys), com o tipo **Scoped** e a permissão **Standard Inference**. Depois renomeie `.env.exemplo` para `.env` e cole:
+
+```text
+FISH_API_KEY=sua_chave
+```
+
+**5. Confira se está tudo certo**
+
+```sh
+npm run checar
+```
+
+Se faltar alguma coisa, ele diz o que é e qual comando resolve.
+
+**6. Peça o vídeo**
+
+Abra o Claude Code e escreva:
+
+```text
+/canal-dark a história do vírus que parou hospitais em 2017
+```
+
+Só o assunto basta. A IA escolhe o formato e as vozes, mostra o custo da narração e pede o seu ok antes de gastar.
+
+## Se você usa outra IA
+
+| IA | Como usar |
 | --- | --- |
-| Claude Code | Copie para `~/.claude/skills/canal-dark` e invoque `/canal-dark assunto`. |
-| Codex | Copie para `~/.codex/skills/canal-dark`. Se a sua versão não carregar skills dessa pasta, abra a pasta da skill e peça para seguir o `AGENTS.md`. |
-| Gemini CLI e Cursor | Abra a pasta e peça: “Leia AGENTS.md e siga SKILL.md para criar um vídeo sobre este assunto”. A leitura explícita funciona mesmo quando o agente não carrega AGENTS.md automaticamente. |
+| Codex | Clone em `~/.codex/skills/canal-dark`, ou abra a pasta e peça para seguir o `AGENTS.md`. |
+| Gemini CLI e Cursor | Abra a pasta e peça: “Leia AGENTS.md e crie um vídeo sobre este assunto”. |
 
-No Windows, `~` significa a pasta do usuário. Instale as dependências na cópia usada pelo agente. Não é preciso clonar nem publicar nenhum repositório.
+## Formatos
 
-## Experimente sem chave
+| Formato | Bom para |
+| --- | --- |
+| Explicativo 16:9 | conceito, número, comparação |
+| Quadro de investigação 9:16 ou 16:9 | caso, crime, pistas |
+| Mapa de satélite | lugar, rota, desastre |
+| Iceberg | lista do conhecido ao obscuro |
 
-Os cinco exemplos já incluem áudio, palavras e cenas. Na raiz:
+Quer um formato específico? Diga no pedido: “estilo quadro, em 16:9”.
 
-```sh
-npm run servir
-```
+## Vozes
 
-Abra [a lista de exemplos](http://127.0.0.1:8000/exemplos/). Escolha Capital One vertical, Capital One horizontal, xz noir, iceberg ou o explicativo “Sem gravar nada” (`sem-gravar-nada-16x9`), que mostra a linguagem do explicativo com duas vozes.
+Quatro vozes brasileiras já vêm com nome: `narrador`, `segunda`, `calmo` e `mulher`. Sem escolher nada, a skill usa `narrador` e, quando há conversa, `segunda`.
 
-Use espaço para tocar ou pausar. No mural, use também o botão e a barra inferior; no explicativo, use os controles do áudio. Nenhuma chave é necessária para assistir, capturar folhas ou rodar testes.
+Para usar outra, copie o ID na biblioteca da Fish e passe no lugar do nome, ou acrescente em [voz/vozes.json](voz/vozes.json). Antes, confira os direitos da voz: há clones de personagens e de pessoas reais na biblioteca.
 
-```sh
-npm run stills -- exemplos/capital-one-9x16/index.html
-npm test
-```
-
-## Criar um vídeo
-
-Peça à IA: “Siga SKILL.md e monte um vídeo de 40 segundos sobre o assunto. Use os áudios existentes ou --seco até eu autorizar a narração”. O fluxo escolhe o formato, pesquisa fontes primárias, escreve `fontes.md` e `roteiro.txt`, prepara a voz, monta cenas, gera a folha e confere a prévia. MP4 só é produzido quando pedido.
-
-Para voz nova, copie `.env.exemplo` para `.env` na raiz e preencha `FISH_API_KEY=`. O ambiente tem prioridade sobre o arquivo. Não inclua a chave em commits, capturas ou logs.
+No roteiro, a direção vai entre colchetes:
 
 ```text
 <|speaker:0|>[com curiosidade] O que essa pista revela?
@@ -52,14 +97,26 @@ Para voz nova, copie `.env.exemplo` para `.env` na raiz e preencha `FISH_API_KEY
 ```
 
 ```sh
-npm run narrar -- projeto/roteiro.txt --vozes id0,id1 --velocidade 1.1 --saida projeto/voiceover.mp3 --seco
+npm run narrar -- projeto/roteiro.txt --saida projeto/voiceover.mp3 --seco
 ```
 
-Substitua os IDs pelos escolhidos na biblioteca da Fish. `--voz` é apelido de `--vozes`. O modo seco mostra a requisição e a estimativa sem rede, sem chave e sem gerar áudio. Para a chamada real autorizada, retire `--seco`. O padrão é `s3-pro`; `--modelo` permite escolha explícita de outro modelo. A velocidade usa `prosody.speed` da API. A saída inclui MP3, JSON e JavaScript com palavras e turnos para os dois motores. Veja [voz/guia.md](voz/guia.md) para cortar silêncio com remapeamento e usar Whisper como plano B.
+Com `--seco` ele só mostra as vozes e o custo. Tire o `--seco` para gerar de verdade. Velocidade, corte de silêncio e o resto estão no [guia de voz](voz/guia.md).
 
-**Custo:** bytes UTF-8 do texto enviado, incluindo marcações, × 15 ÷ 1.000.000 dólares no S3 Pro. Exemplo: 1.000 bytes custam US$ 0,015. A estimativa usa essa tabela mesmo quando outro modelo é escolhido. [Preço oficial](https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits).
+## Quanto custa
 
-**Uso comercial:** áudio do plano grátis da Fish é só para uso não comercial. Para monetização, confira o plano e os direitos da voz; a assinatura criativa e o saldo da API são produtos distintos. [Condições da Fish](https://fish.audio/plan/).
+No S3 Pro, a Fish cobra US$ 15 por milhão de bytes de texto. Uma narração de 40 segundos tem uns 800 bytes, pouco mais de um centavo de dólar. [Preço oficial](https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits).
+
+O áudio do plano grátis do site é só para uso não comercial. Se for monetizar, confira as [condições da Fish](https://fish.audio/plan/).
+
+## Deu problema?
+
+| O que apareceu | O que fazer |
+| --- | --- |
+| Qualquer erro na instalação | `npm run checar` |
+| A skill não aparece no Claude Code | Feche e abra o Claude Code. Confira se a pasta é `.claude/skills/canal-dark`. |
+| HTTP 401 ao narrar | Chave errada: crie outra e cole de novo no `.env`. |
+| HTTP 402 ao narrar | Sem saldo de API na Fish. |
+| A voz saiu diferente do esperado | Confira o nome do modelo: a Fish não avisa quando ele está errado. |
 
 ## Conferência e exportação
 

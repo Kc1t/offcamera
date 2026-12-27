@@ -5,6 +5,9 @@ import { parseArgs } from 'node:util';
 
 const URL_TTS = 'https://api.fish.audio/v1/tts/stream/with-timestamp';
 const MODELO = 's3-pro';
+const MODELOS = ['s3-pro', 's3-pro-free', 's2.1-pro', 's2.1-pro-free', 's2-pro', 'drama-3'];
+const VOZES = JSON.parse(readFileSync(new URL('./vozes.json', import.meta.url), 'utf8'));
+const VOZES_PADRAO = 'narrador,segunda';
 const PRECO_POR_MILHAO = 15;
 const MILHAO = 1_000_000;
 const VELOCIDADE_MIN = 0.5;
@@ -15,12 +18,24 @@ export function lerChave(conteudo) {
   return linha?.[1].replace(/\s*#.*$/, '').trim().replace(/^(['"])(.*)\1$/, '$2');
 }
 
-function chaveLocal() {
+export function chaveLocal() {
   try {
     return lerChave(readFileSync(new URL('../.env', import.meta.url), 'utf8'));
   } catch (erro) {
     if (erro.code !== 'ENOENT') throw erro;
   }
+}
+
+export function resolverVozes(vozes) {
+  return vozes.split(',').map(v => VOZES[v.trim().toLowerCase()]?.id ?? v.trim()).join(',');
+}
+
+export function vozesPadrao(texto) {
+  const falantes = [...texto.matchAll(/<\|speaker:(\d+)\|>/g)].map(m => Number(m[1]));
+  const total = Math.max(0, ...falantes) + 1;
+  const padrao = VOZES_PADRAO.split(',');
+  if (total > padrao.length) throw new Error('O roteiro tem ' + total + ' falantes. Escolha as vozes em --vozes, por exemplo: ' + Object.keys(VOZES).join(',') + '.');
+  return padrao.slice(0, total).join(',');
 }
 
 export function montarCorpo(text, vozes, velocidade) {
@@ -115,14 +130,18 @@ async function narrar() {
     modelo: { type: 'string', default: MODELO },
     saida: { type: 'string', default: 'voiceover.mp3' }, seco: { type: 'boolean' },
   } });
-  if (positionals.length !== 1) throw new Error('Uso: node voz/narrar.mjs roteiro.txt --vozes id0,id1 [--velocidade 1.1] [--seco]');
+  if (positionals.length !== 1) throw new Error('Uso: node voz/narrar.mjs roteiro.txt [--vozes narrador,segunda] [--velocidade 1.1] [--seco]');
   if (values.vozes && values.voz) throw new Error('Use apenas --vozes ou --voz.');
   const texto = readFileSync(positionals[0], 'utf8').trim();
   if (!texto) throw new Error('O roteiro está vazio.');
   const saida = resolve(values.saida);
   if (!/\.mp3$/i.test(saida)) throw new Error('A saída deve terminar em .mp3.');
-  const corpo = montarCorpo(texto, values.vozes ?? values.voz, values.velocidade === undefined ? undefined : Number(values.velocidade));
+  const escolhidas = values.vozes ?? values.voz ?? vozesPadrao(texto);
+  const corpo = montarCorpo(texto, resolverVozes(escolhidas), values.velocidade === undefined ? undefined : Number(values.velocidade));
   const headers = { 'Content-Type': 'application/json', model: values.modelo };
+  if (!MODELOS.includes(values.modelo))
+    console.warn('Aviso: não conheço o modelo "' + values.modelo + '". A Fish não reclama de nome errado, então confira antes de gerar.');
+  console.log('Vozes: ' + escolhidas + '. Modelo: ' + values.modelo + '.');
   const bytes = Buffer.byteLength(texto);
   const custo = (bytes * PRECO_POR_MILHAO / MILHAO).toFixed(6).replace('.', ',');
   console.log(bytes + ' bytes UTF-8. Custo estimado: US$ ' + custo + ' (preço de tabela do s3-pro segundo a Fish).');

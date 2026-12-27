@@ -8,6 +8,8 @@
     "node": ">=22"
   },
   "scripts": {
+    "checar": "node checar.mjs",
+    "exemplo": "node servir.mjs --abrir",
     "narrar": "node voz/narrar.mjs",
     "stills": "node stills.mjs",
     "render": "node render.mjs",
