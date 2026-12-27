@@ -1,0 +1,12 @@
+node_modules/
+.env
+.env.*
+!.env.exemplo
+forks/*/
+!forks/README.md
+out/
+quadros/
+folha.jpg
+__pycache__/
+*.pyc
+formatos/mural/assets/tiles/

@@ -1,0 +1,21 @@
+{
+  "name": "canal-dark",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "narrar": "node voz/narrar.mjs",
+    "stills": "node stills.mjs",
+    "render": "node render.mjs",
+    "test": "node --test",
+    "servir": "node servir.mjs",
+    "test:navegador": "node trava.mjs \"node verificar-navegador.mjs\""
+  },
+  "dependencies": {
+    "playwright": "1.61.1"
+  }
+}

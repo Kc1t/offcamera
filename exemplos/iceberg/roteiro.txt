@@ -1,0 +1,6 @@
+[empolgado, rápido] Todo programador já subiu um bug. Mas esses aqui custaram centenas de milhões. [mais baixo] E o do fundo quase acabou com o mundo.
+[documentário] Superfície. 1999. A NASA perde uma sonda em Marte porque um time mandou os números em libras e o outro leu em newtons. 125 milhões de dólares.
+[mais sério] Descendo. 1996. O foguete Ariane 5 explode uns 40 segundos depois da ignição. Um número de 64 bits não coube num espaço de 16. Mais de 370 milhões.
+[tenso] Mais fundo. 2012. A Knight Capital faz um deploy e esquece um servidor com código velho. Em 45 minutos, perde 440 milhões de dólares.
+[sussurrando] O fundo. 1983. O satélite soviético avisa: cinco mísseis americanos a caminho. Era o sol refletindo nas nuvens. O oficial de plantão, Stanislav Petrov, decide que é alarme falso. E acerta.
+[leve, voltando ao normal] E aquele bug que você subiu hoje? Tá lá na superfície.

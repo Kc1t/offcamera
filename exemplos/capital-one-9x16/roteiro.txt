@@ -1,0 +1,11 @@
+[grave e lento] Mais de cem milhões de pessoas tiveram os dados roubados do Capital One. E quem levou deixou rastro em todo lugar.
+[contido] Julho de 2019. Um e-mail avisa o banco: tem um arquivo suspeito no GitHub.
+Dentro dele, nomes de buckets da nuvem. Os mesmos do banco.
+E o horário bate com os registros internos.
+[sussurrando] No Slack, alguém chamado erratic lista os arquivos que diz ter.
+[tenso] Dias depois, cita o Capital One pelo nome.
+Uma lista de servidores liga o perfil à mesma VPN dos acessos.
+[frio] No Meetup, o apelido aparece colado num nome real.
+E um currículo no GitLab fecha o círculo.
+[seco] Na casa dela, o FBI acha uma cópia dos dados.
+[grave, encerrando o caso] Todos os fios levam à mesma pessoa. Paige Thompson, condenada em 2022.

@@ -1,0 +1,9 @@
+@font-face{font-family:"DM Mono";src:url("fonts/dm-mono.woff2")}
+@font-face{font-family:"Instrument Serif";src:url("fonts/instrument-serif.woff2")}
+@font-face{font-family:"Instrument Serif";font-style:italic;src:url("fonts/instrument-serif-italic.woff2")}
+html,body{margin:0;overflow:hidden;background:#000;color:#f0ece8;font:22px "DM Mono",monospace}
+#stage{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(100vw,177.777778vh);height:auto;z-index:0}
+audio{position:fixed;left:50%;bottom:8px;transform:translateX(-50%);width:min(720px,96vw)}
+.exportando audio{display:none}
+.exportando #stage{width:1920px;height:1080px}
+#erro,#erro-preview{position:relative;background:#171719;color:#ffab91}

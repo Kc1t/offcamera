@@ -1,0 +1,8 @@
+[grave e lento, como um detetive noir de madrugada] O servidor do seu app quase ganhou uma porta dos fundos. Quem salvou foi meio segundo de atraso.
+[arrastado, cansado] 2021. Aparece um programador chamado Jia Tan. Ele começa a ajudar no xz, um projeto pequeno que comprime arquivos e tá em quase todo Linux.
+O único mantenedor tá sobrecarregado. Aí surgem contas novas cobrando ele, pedindo alguém pra dividir o projeto.
+[sombrio] Em 2023, quem assina as versões já é o Jia Tan.
+[quase sussurrando] Fevereiro de 2024. Sai uma versão nova, com uma porta dos fundos escondida no acesso remoto dos servidores.
+[frio e calculado] Só que um engenheiro, Andres Freund, percebe que o login dele tá meio segundo mais lento. Ele puxa o fio e acha o código escondido, antes de chegar nas versões estáveis.
+[sussurrando] E o Jia Tan? Sumiu. Até hoje ninguém sabe quem é.
+[grave, encerrando o caso] Então, se o seu servidor ficar meio segundo mais lento, olha de novo.
