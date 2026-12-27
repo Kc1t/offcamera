@@ -6,7 +6,6 @@ forks/*/
 !forks/README.md
 out/
 quadros/
-folha.jpg
 __pycache__/
 *.pyc
 formatos/mural/assets/tiles/
