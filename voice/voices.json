@@ -1,0 +1,12 @@
+{
+  "narrator": { "id": "536d3a5e000945adb7038665781a4aca", "name": "Ethan", "lang": "en", "use": "Main narrator, clear and curious" },
+  "second": { "id": "933563129e564b19a115bedd57b7406a", "name": "Sarah", "lang": "en", "use": "Second voice that asks and reacts" },
+  "detective": { "id": "5a20d3b068514109a7a29139f36a95ce", "name": "Noir Detective Voice", "lang": "en", "use": "Investigation and suspense, deep and gravelly" },
+  "calm": { "id": "bf322df2096a46f18c579d0baa36f41d", "name": "Adrian", "lang": "en", "use": "Slow, steady and serious" },
+  "woman": { "id": "8906b5268cae414fb9b8d3da6e84413d", "name": "Measured Storyteller", "lang": "en", "use": "Female narrator, clear and measured" },
+  "narrador": { "id": "1d8cb595b6284ff7aa7e8fec7b93249d", "name": "Modelo 01", "lang": "pt", "use": "Main narrator, firm and energetic" },
+  "segunda": { "id": "282a4701347a4639a7d945d05f6782ed", "name": "mktttt", "lang": "pt", "use": "Second voice that asks and reacts" },
+  "detetive": { "id": "cf8598f6bdf14889a604b6f50cee4471", "name": "Detetive Sombrio", "lang": "pt", "use": "Investigation and suspense, deep" },
+  "calmo": { "id": "7f32055203e843e5be0943fb5e488a16", "name": "homem careca 35 anos", "lang": "pt", "use": "Calm and serious" },
+  "mulher": { "id": "14caf3213e5a48148059562e7c2f9316", "name": "mulher carioca", "lang": "pt", "use": "Female voice, conversational" }
+}

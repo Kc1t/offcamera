@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>map</title>
+<style>
+html,body{margin:0;height:100%;background:#050b0e;overflow:hidden}
+canvas{position:absolute;left:0;top:0;transform-origin:0 0}
+#grain{position:fixed;inset:0;pointer-events:none;opacity:.16;mix-blend-mode:overlay;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' seed='7'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E")}
+#ui{position:fixed;left:0;right:0;bottom:0;display:flex;gap:12px;align-items:center;padding:10px 14px;background:rgba(0,0,0,.6);color:#fff;font:14px Arial,sans-serif}
+#ui input{flex:1}#ui button{font:inherit;padding:4px 12px}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="grain"></div>
+<div id="ui"><button id="pp">Play</button><input aria-label="Position in the video" id="bar" type="range" min="0" max="1" step="0.001" value="0"><span id="tc"></span></div>
+<audio id="vo"></audio>
+<script src="../../assets/countries.js"></script>
+<script>window.WORDS=[{p:'One',w:'One',i:0,f:1},{p:'clue',w:'clue',i:2,f:3},{p:'reveals',w:'reveals',i:4,f:5},{p:'everything',w:'everything',i:6,f:7}]; window.DIRECTIONS=[];</script>
+<script src="../../cue.js"></script>
+<script src="../../scene-kit.js"></script>
+<script src="../../assets/icons/icons.js"></script>
+<script src="../../board.js"></script>
+<script src="film.js"></script>
+<script src="../../engine.js"></script>
+</body>
+</html>

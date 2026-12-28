@@ -1,0 +1,10 @@
+<|speaker:0|>[urgente, rápido] Um cara de 22 anos parou um ataque hacker que tava travando o mundo. Gastando dez dólares.
+<|speaker:1|>[chocado] Dez dólares?
+<|speaker:0|>[tenso] Maio de 2017. Um vírus chamado WannaCry começa a sequestrar computadores. Ele tranca os arquivos e pede resgate em bitcoin.
+Segundo a Europol, foram uns duzentos mil computadores em cento e cinquenta países, incluindo hospitais na Inglaterra.
+<|speaker:1|>[assustado] E ninguém conseguia parar?
+<|speaker:0|>[intrigado] Um pesquisador inglês abre o código e acha o endereço de um site que não existia.
+Ele registra esse domínio por dez dólares e sessenta e nove centavos.
+[virando o jogo] E o vírus para. Antes de atacar, ele checava se aquele site existia. Se existisse, desligava.
+<|speaker:1|>[rindo] Então ele achou o botão de desligar?
+<|speaker:0|>[direto] Sem querer. Ele só registrou pra acompanhar o ataque.

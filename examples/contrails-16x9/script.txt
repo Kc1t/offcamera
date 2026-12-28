@@ -1,0 +1,10 @@
+<|speaker:0|>[firm, impactful] That white line behind the plane is ice.
+<|speaker:0|>[explaining, with energy] The engine burns kerosene and blows out very hot water vapor.
+<|speaker:0|>[serious] But ten kilometers up, the air can drop to 40 below zero.
+<|speaker:0|>[explaining] So the vapor cools at once, sticks to soot from the engine and freezes into crystals.
+<|speaker:0|>[light] It's a cousin of the little cloud you breathe out on a cold day.
+<|speaker:0|>[curious] And that line tells you what the sky is like up there.
+<|speaker:0|>[calm] If it vanishes fast, the air is dry.
+<|speaker:0|>[calm] If it stays and spreads, the air is very humid.
+<|speaker:0|>[intrigued] Then it can last for hours, turn into a real cloud and help warm the planet.
+<|speaker:0|>[firm, with emphasis] On the right day, a plane makes clouds.

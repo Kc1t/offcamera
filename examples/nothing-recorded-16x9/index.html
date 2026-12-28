@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Sem gravar nada</title>
+  <link rel="stylesheet" href="../../formats/explainer/engine/stage.css">
+  <style>#stage{filter:url(#wave)}</style>
+</head>
+<body>
+  <svg width="0" height="0" aria-hidden="true">
+    <filter id="wave" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency=".006 .011" numOctaves="2" seed="7" result="n"/>
+      <feOffset in="n" id="waveOff" dx="0" dy="0" result="n2"/>
+      <feDisplacementMap id="waveDisp" in="SourceGraphic" in2="n2" scale="0" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </svg>
+  <script src="words.js"></script>
+  <script src="../../formats/explainer/engine/engine.js"></script>
+  <script src="../../formats/explainer/engine/blocks.js"></script>
+  <script src="sync.js"></script>
+  <script src="scenes.js"></script>
+</body>
+</html>

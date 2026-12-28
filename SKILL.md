@@ -1,79 +1,120 @@
 ---
-name: canal-dark
-description: Transforme um assunto em vídeo narrado sem rosto com Fish Audio S3 Pro, cenas sincronizadas por palavra e edição explicativa, quadro de investigação, mapa ou iceberg. Use para criar esses vídeos ou editar os exemplos locais.
+name: offcamera
+description: Turn a topic into a faceless narrated video with Fish Audio S3 Pro, scenes synced to each spoken word, and one of four styles - explainer, investigation board, satellite map or iceberg. Use when the person asks for a narrated video, short, reel or explainer without recording, in English, Portuguese or another language, or wants to edit a project made with offcamera.
 ---
 
-# Canal dark
+# offcamera
 
-A IA usa esta pasta como base, em qualquer agente de código. A voz da Fish conduz a montagem: emoção, várias vozes em uma chamada e tempo de cada palavra. Não depende de comandos privados de um fornecedor de IA. Guarde cada produção em sua própria pasta, sem substituir os exemplos. Consulte [README.md](README.md) para instalação e comandos.
+This folder is the base for any coding AI. The Fish voice drives the edit: emotion, several voices in one call and the time of every word. Nothing here depends on private commands of one AI vendor. Each production lives in its own folder, never on top of the examples. Installation and commands are in [README.md](README.md).
 
-## Pedido curto
+**Language.** Write the script, the on-screen text and your replies in the language of the request, unless the person asks for another. Create the project with `--lang en` or `--lang pt`. For another language, use `--lang en`, change `lang` in `index.html` and `locale` in `film.js`, and pick a voice in that language by its Fish ID.
 
-Se a pessoa passar só o assunto, não faça perguntas: use os padrões e diga quais escolheu. Padrão: 40 segundos, formato pela tabela abaixo, vozes `narrador` e, se houver conversa, `segunda`. Pare uma vez só, antes de gerar a narração: mostre o roteiro, as vozes e o custo do `--seco`, e espere o ok. Se algo da instalação falhar, rode `npm run checar` e repasse a orientação dele em linguagem simples.
+## Short requests
 
-## 1. Escolher o formato
+If the person gives only a topic, do not ask questions: use the defaults and say which ones you chose. Defaults: 40 seconds, format from the table below, voice `narrator` (`detective` for cases and suspense), speed 1.15. In Portuguese: `narrador` and `detetive`. Stop only once, before generating the narration: show the script, the voice, the length and the cost from `--dry-run`, and wait for the ok. If something in the installation fails, run `npm run check` and explain the fix in plain words.
 
-Respeite o formato pedido. Se faltar, escolha pelo assunto e informe a escolha:
+## 1. Pick the format and create the project
 
-| Assunto | Formato | Referência |
+Respect the format the person asked for. If there is none, choose by topic and say so:
+
+| Topic | `--format` | Read before building |
 | --- | --- | --- |
-| Conceito, comparação, número ou demonstração | Explicativo 16:9, serifa e água | [Guia](formatos/explicativo/guia.md), `exemplos/sem-gravar-nada-16x9/` |
-| Caso, investigação, pistas e cronologia | Quadro 9:16 para curto ou 16:9 para vídeo horizontal | [Guia](formatos/mural/guia.md), exemplos Capital One e xz |
-| Lugar, rota ou acontecimento geográfico | Mapa de satélite | [Modelo](formatos/mural/modelo/mapa/index.html) |
-| Camadas de conhecimento ou gravidade crescente | Iceberg | [Exemplo](exemplos/iceberg/index.html) |
+| Concept, comparison, number or curiosity | `explainer` | [Guide](formats/explainer/guide.md) |
+| Case, investigation, clues and timeline | `board-16x9` or `board-9x16` | [Guide](formats/mural/guide.md) |
+| Place, route or geographic event | `map` | [Guide](formats/mural/guide.md) |
+| Layers of knowledge or growing severity | `iceberg` | [Guide](formats/mural/guide.md) |
 
-## 2. Pesquisar
+```sh
+node new.mjs video-name --format explainer --lang en
+```
 
-Pesquise em fontes primárias: documento oficial, publicação original, relatório ou declaração direta. Registre em `fontes.md` cada afirmação, URL, data consultada, trecho sustentado e incerteza. Não coloque URLs na fala. Retire fatos sem sustentação. Distinga acusação, condenação e especulação. As demonstrações existentes não substituem pesquisa nova.
+The command creates `projects/video-name/` with the paths ready and prints the order of the steps. Never work inside `examples/`.
 
-## 3. Escrever o roteiro
+## 2. Research
 
-Escreva português com acentos, sem emoji nem travessão. Uma fala por linha em `roteiro.txt`, com falantes numerados a partir de zero e direção em colchetes:
+Record every claim, URL and date checked in `sources.md`. Prefer primary sources: an official document, the original publication, a direct statement. If a site refuses access, use reliable press and say so in `sources.md`. Drop what does not hold up. Tell accusation, conviction and speculation apart. Check sums and lists: if the voice says thirteen works, the list cannot have ten without a warning.
+
+## 3. Write the script
+
+No emoji and no dashes as punctuation. One line of speech per line in `script.txt`, with direction in brackets:
 
 ```text
-<|speaker:0|>[com curiosidade] O que essa pista revela?
-<|speaker:1|>[com calma] Observe a data do documento.
+<|speaker:0|>[grave, impactful] Thirteen works of art left a Boston museum in 81 minutes.
+<|speaker:0|>[intrigued] And the frames still hang on the wall, empty.
 ```
 
-Números por extenso facilitam o alinhamento. Use falas curtas e naturais. Uma pessoa real não recebe fala inventada. Uma voz sintética não pode passar por declaração autêntica de uma pessoa real. Um rosto real só entra com foto de licença verificada; na ausência dela, use silhueta ou ilustração identificada como tal.
+- **The first sentence is the strongest fact.** No "have you ever wondered", loose date or introduction.
+- **One voice by default.** A second one comes in only if the person asks, or for a character or a real quote. Made-up question and answer dialogue sounds fake.
+- Short, conversational sentences. Every sentence needs something to show on screen.
+- The ending answers or turns what the first sentence opened.
+- Write years and amounts in digits ("2013", "$500 million"): the voice reads them right and the caption stays clean.
+- A foreign name the voice misreads is spelled the way it sounds, only in `script.txt`. In Portuguese, "Clód" for Claude.
+- Never invent speech for a real person. A real face needs a photo with a verified license; without one, use the ready silhouette: a `photo` card with no `src`.
 
-## 4. Narrar com a Fish
+## 4. Narrate with Fish
 
-As vozes prontas estão em [voz/vozes.json](voz/vozes.json) e entram pelo nome, na ordem dos falantes. Sem `--vozes`, vale `narrador,segunda`; com três ou mais falantes, escolha todas. Um ID da biblioteca da Fish também serve. Comece pela simulação:
+Voices are in [voice/voices.json](voice/voices.json), by name. English: `narrator`, `second`, `detective`, `calm`, `woman`. Portuguese: `narrador`, `segunda`, `detetive`, `calmo`, `mulher`. An ID from the Fish library works too. Start with the simulation:
 
 ```sh
-node voz/narrar.mjs projeto/roteiro.txt --vozes narrador,segunda --velocidade 1.1 --saida projeto/voiceover.mp3 --seco
+node voice/narrate.mjs projects/name/script.txt --voices detective --speed 1.15 --out projects/name/voiceover.mp3 --dry-run
 ```
 
-`--voz` é apelido de `--vozes`. O padrão é S3 Pro. `--velocidade` usa `prosody.speed`, de 0,5 a 2, documentado pela Fish. Não divida os timestamps novamente: eles pertencem ao áudio retornado. Confirme texto, vozes e custo antes da geração real, respeitando a autorização de gastos da pessoa. Para gerar, retire `--seco`; a chave vem de `FISH_API_KEY` no ambiente ou do `.env` da raiz. Nunca imprima ou copie a chave.
+`--dry-run` shows cost and estimated length without spending. Adjust the text until it is close to the requested length. After the ok, repeat without `--dry-run`, once. The real length varies by up to 20%: if it differs, adjust the scenes, do not generate again. The key comes from `FISH_API_KEY` or the `.env` in the root: never print, open or copy it. Speed goes from 0.5 to 2; 1.1 to 1.25 holds attention better in short videos.
 
-Reaproveite áudio e tempos existentes quando disponíveis. A saída inclui `voiceover.mp3`, `palavras.json` e `palavras.js`, com `{w, p, i, f, speaker}`: `w` e `p` são a mesma palavra, tempos em segundos. `window.FALAS` separa turnos. Confira nomes, números, pontuação e repetições ouvindo o áudio. Os testes locais não validam uma chamada real à Fish.
+You get `voiceover.mp3`, `words.json` and `words.js`, with the time of every word. Board, map and iceberg also need `node voice/envelope.mjs projects/name/voiceover.mp3` (requires FFmpeg) and `node voice/directions.cjs projects/name`. If you cannot listen to audio, say so and ask the person to check proper names. Trimming pauses and other cases: [voice guide](voice/guide.md).
 
-Opcionalmente, corte pausas com `voz/cortar-silencio.py --palavras`: o script remapeia os tempos e mantém o áudio alinhado sem Whisper. Depois do corte, regenere envelope e direções. Veja [o guia de voz](voz/guia.md). Use `tempos.py` somente como plano B para áudio sem alinhamento.
+## 5. Gather real images
 
-## 5. Montar cenas presas em palavras
-
-Leia apenas o guia do formato escolhido e o exemplo mais próximo. Copie a estrutura para o projeto e ajuste caminhos relativos. Use `em('palavra', ocorrência, ajuste)` para prender a cena à fala, com ocorrência a partir de 1 e ajuste em segundos. Âncora ausente é erro: corrija o roteiro ou a cena, sem substituir por zero. A primeira cena começa em zero.
-
-Mostre o objeto citado, não uma caixa repetindo a narração. Legendas acessíveis são uma camada separada. Texto grande e horizontal, com foco claro, margens e contraste. Sem emoji, flutuação constante nem rotação gratuita. Entradas terminam em repouso. Animações devem ser função pura do tempo e dos recursos fixos: buscar o mesmo instante para frente ou para trás precisa produzir o mesmo quadro. Registre licença, autor e origem dos recursos e mantenha atribuição visível quando exigida. Não use o print de e-mail do exemplo xz como se tivesse licença livre confirmada.
-
-O mapa funciona com `earth.jpg`; tiles são opcionais, não são baixados automaticamente. Para estilos adicionais, leia [forks/README.md](forks/README.md). Só clone uma ferramenta quando esse caminho for escolhido e autorizado; nenhum fork é necessário para os exemplos ou os motores locais.
-
-## 6. Tirar e conferir a folha
+**This is what separates a good video from clip art.** For every concrete thing in the narration, look for a photo before thinking about drawing:
 
 ```sh
-node stills.mjs projeto/index.html
-node stills.mjs projeto/index.html 600 1980 4200
+node photos.mjs search "contrail airplane" --project projects/name
+node photos.mjs use 2 trail --project projects/name
 ```
 
-O comando detecta os dois motores, respeita a proporção e recebe milissegundos. Sem tempos, captura doze instantes. Abra `projeto/folha.jpg` e amplie `projeto/quadros/*.png`. Confira começo, mudanças, fecho, margens, letras, imagens e sincronização. Não aceite quadro preto inesperado, imagem quebrada ou texto ausente. Corrija e capture novamente.
+The search only returns open licenses and builds a numbered sheet in `search/`. Open that sheet and choose by what the photo shows, not by its title. Numbers continue across searches, so you can search for everything first and choose at the end. `use` downloads the large version and writes the credit to `credits.json`. English terms, one to three words, find more. Run one search at a time: the sites limit repeated requests. Aim for a different photo every 5 to 8 seconds of video. A photo that requires credit shows it on screen, in the language of the video.
 
-Abra também a página por servidor local (`npm run servir`), toque, pause e navegue no áudio. Confira a prévia em janela estreita. Entregue a pasta, a folha e as fontes. Se o ambiente disponibilizar uma trava de RAM para navegadores, passe as capturas por ela; no máximo dois navegadores simultâneos.
+**The photo must be true to the sentence.** If the voice says "it lasts for hours in humid air", the photo's own description has to support that. If it only illustrates, do not write on screen as if it were proof. Read the source page when in doubt.
 
-## 7. MP4 somente a pedido
+Draw only what a photo cannot show: a process, a relation, a number. Never hand-draw a person, face, plane, car or animal out of geometric shapes.
+
+## 6. Build scenes tied to words
+
+Use `at('word', occurrence, offset)` to tie a scene to the voice; occurrences start at 1 and the offset is in seconds. The search ignores accents, case and punctuation, so prefer long, rare words. A missing word is an error: fix the scene, do not replace it with zero. The first scene starts at zero, already with an image, and the first 3 seconds show the strong fact, not just the place: the stolen painting, the number, the damage.
+
+- **Something changes every 2 or 3 seconds**: a new photo, a zoom on a detail, an arrow, a number, a tag. No scene stays the same for more than 5 seconds.
+- **Do not repeat the composition** in consecutive scenes: alternate full-screen photo, detail, big number and comparison.
+- **On-screen text does not repeat the voice.** At most four words, and they add something: a name, a date, an amount. Good: "33,000 ft", "Boeing 747", "$500M". Bad: "Combustion", "Clue in the sky", "Look up". If it adds nothing, leave just the photo. The whole narration is already in the caption.
+- **The subject fills the screen.** The main card or photo takes more than half the height. Nothing small in the middle of emptiness.
+- Labels start with a capital letter. Important text at 44 px or more in 1080p, with high contrast.
+- **No** stamps, scratched film, pulsing glow, shaking, constant floating, gratuitous tilt, emoji or decorative dashes, unless the person asks.
+- Every entrance ends at rest. Each frame depends only on time: no timers, accumulated physics or CSS transitions.
+
+For styles from other projects, read [forks/README.md](forks/README.md). Clone only when the person chooses that path.
+
+## 7. Check the sheet
 
 ```sh
-node render.mjs projeto/index.html
+node stills.mjs projects/name/index.html
+node stills.mjs projects/name/index.html 600 1980 4200
 ```
 
-Requer FFmpeg no PATH ou `FFMPEG`. O mesmo comando exporta os dois motores, preserva a proporção e não sobrescreve MP4 existente. Abra o arquivo final e confira som e sincronização. Áudio do plano grátis da Fish é só para uso não comercial. Veja os [termos de uso comercial](https://fish.audio/plan/) antes de monetizar.
+Without times, it takes a frame near the end of each scene, with everything on screen. With times, in milliseconds, it shows that instant. **Open `sheet.jpg` and answer, scene by scene:**
+
+1. Can you tell the topic from the image alone, without reading?
+2. Is there a real photo, or did it turn into a drawing of shapes?
+3. Does any scene look like the previous one? Is any frame empty, dark or with a small subject?
+4. Does the caption or the credit cover something? Is any text cut?
+5. Does the on-screen text repeat the voice?
+
+Fix what fails and take another sheet. Do at least one round of fixes: the first build is almost never the best. At the end, say what is still weak instead of praising it.
+
+For the person to watch with sound: `node serve.mjs projects/name --open`. Hand over that command, the folder and the sources.
+
+## 8. MP4 only on request
+
+```sh
+node render.mjs projects/name/index.html
+```
+
+Requires FFmpeg. Exports with audio, in the film's ratio, and never overwrites an existing MP4. Audio from the free plan on the Fish site is for non-commercial use only. Read the [terms](https://fish.audio/plan/) before monetizing.

@@ -1,146 +1,157 @@
-# Canal dark
+<p align="center"><img src="media/banner.jpg" alt="offcamera: give your AI a topic, get a narrated video"></p>
 
-Você passa um assunto e a sua IA entrega um vídeo narrado, sem rosto e sem gravar nada. A voz é o S3 Pro da [Fish Audio](https://fish.audio/), e cada cena entra na palavra certa da fala.
+<p align="center"><b>English</b> · <a href="README.pt-BR.md">Português</a></p>
 
-Funciona no Claude Code, no Codex, no Gemini CLI, no Cursor e em qualquer IA de código que leia arquivos.
+Give your coding AI a topic. It researches, writes the script, narrates it, finds the photos and edits the video. You record nothing.
 
-## Comece aqui
+The voice is [Fish Audio](https://fish.audio/) S3 Pro, and every scene lands on the exact word that names it. Works with Claude Code, Codex, Gemini CLI, Cursor and any coding AI that can read files.
 
-Você precisa do [Node.js 22 ou mais novo](https://nodejs.org) e do [Git](https://git-scm.com/downloads).
+<table>
+  <tr>
+    <td width="50%"><img src="media/contrails.gif" alt="Explainer about why planes leave white lines"><br><b>Explainer</b><br><code>/offcamera why planes leave white lines in the sky</code></td>
+    <td width="50%"><img src="media/art-heist.gif" alt="Investigation board about the Gardner Museum heist"><br><b>Investigation board</b><br><code>/offcamera the $500 million art heist, board style</code></td>
+  </tr>
+</table>
 
-**1. Baixe a skill**
+The GIFs are silent. To hear the narration, run `npm run examples` after installing. No key needed.
+
+## Install
+
+You need [Node.js 22 or newer](https://nodejs.org) and [Git](https://git-scm.com/downloads).
+
+### The easy way: ask your AI
+
+Paste this into Claude Code:
+
+```text
+Install the skill at https://github.com/Kc1t/offcamera in my Claude Code skills folder, as "offcamera". Run npm install inside it and copy .env.example to .env. Tell me where the .env file is so I can paste my key myself. Never ask me for the key in the chat.
+```
+
+Then:
+
+1. Create a key at [fish.audio/app/developers/api-keys](https://fish.audio/app/developers/api-keys), type **Scoped**, permission **Standard Inference**.
+2. Paste it into the `.env` file, after `FISH_API_KEY=`.
+3. Ask your AI to run `npm run check` in the skill folder.
+4. Close and reopen Claude Code.
+
+### By hand
+
+macOS and Linux:
+
+```sh
+git clone https://github.com/Kc1t/offcamera.git ~/.claude/skills/offcamera
+cd ~/.claude/skills/offcamera
+npm install
+cp .env.example .env
+npm run check
+```
 
 Windows (PowerShell):
 
 ```powershell
-git clone https://github.com/Kc1t/canal-dark.git "$HOME\.claude\skills\canal-dark"
-cd "$HOME\.claude\skills\canal-dark"
-```
-
-Mac e Linux:
-
-```sh
-git clone https://github.com/Kc1t/canal-dark.git ~/.claude/skills/canal-dark
-cd ~/.claude/skills/canal-dark
-```
-
-**2. Instale**
-
-```sh
+git clone https://github.com/Kc1t/offcamera.git "$HOME\.claude\skills\offcamera"
+cd "$HOME\.claude\skills\offcamera"
 npm install
-npx playwright install chromium
+copy .env.example .env
+npm run check
 ```
 
-**3. Veja os exemplos, ainda sem chave**
+`npm run check` says what is missing and which command fixes it. If you have no Chrome or Edge, run `npx playwright install chromium` too.
 
-```sh
-npm run exemplo
-```
+### Other AIs
 
-O navegador abre com cinco vídeos prontos. Espaço toca e pausa. Para fechar, use Ctrl+C no terminal.
+| AI | How to use it |
+| --- | --- |
+| Codex | Clone into `~/.codex/skills/offcamera`, or open the folder and ask it to follow `AGENTS.md`. |
+| Gemini CLI and Cursor | Open the folder and ask: "Read AGENTS.md and make a video about this topic". |
 
-**4. Coloque a sua chave da Fish**
-
-Crie a chave em [fish.audio/app/developers/api-keys](https://fish.audio/app/developers/api-keys), com o tipo **Scoped** e a permissão **Standard Inference**. Depois renomeie `.env.exemplo` para `.env` e cole:
+## Make a video
 
 ```text
-FISH_API_KEY=sua_chave
+/offcamera the virus that shut down hospitals in 2017
 ```
 
-**5. Confira se está tudo certo**
+The topic is enough. The AI picks the format and the voice, shows you the script and the price of the narration, and waits for your ok before spending anything. Want something specific? Say it: "board style, vertical, 60 seconds, in Portuguese".
 
-```sh
-npm run checar
-```
+## Formats
 
-Se faltar alguma coisa, ele diz o que é e qual comando resolve.
+| | Format | Good for |
+| --- | --- | --- |
+| <img src="media/wannacry.gif" width="300" alt="WannaCry explainer"> | **Explainer**, 16:9 | a concept, a number, a comparison |
+| <img src="media/just-a-prompt.gif" width="300" alt="Investigation board with videos"> | **Investigation board**, 16:9 or 9:16 | a case, a crime, clues |
+| <img src="media/iceberg.gif" width="150" alt="Iceberg of the most expensive bugs"> | **Iceberg**, 9:16 | a list from well known to obscure |
+| <img src="media/map.jpg" width="150" alt="Satellite map"> | **Satellite map**, 9:16 or 16:9 | a place, a route, a disaster |
 
-**6. Peça o vídeo**
+The repo ships nine finished examples: two in English and seven in Portuguese.
 
-Abra o Claude Code e escreva:
+## Voices
+
+| English | Portuguese | Good for |
+| --- | --- | --- |
+| `narrator` | `narrador` | most videos |
+| `second` | `segunda` | a second voice that asks and reacts |
+| `detective` | `detetive` | investigation and suspense |
+| `calm` | `calmo` | slow and serious |
+| `woman` | `mulher` | female narration |
+
+To use another one, copy its ID from the Fish library and pass it instead of the name, or add it to [voice/voices.json](voice/voices.json). S3 Pro speaks other languages too: pick a voice in that language. Check the rights first, since the library has clones of characters and real people.
+
+In the script, direction goes in brackets:
 
 ```text
-/canal-dark a história do vírus que parou hospitais em 2017
+<|speaker:0|>[curious] What does this clue reveal?
+<|speaker:1|>[calm] Look at the date on the document.
 ```
 
-Só o assunto basta. A IA escolhe o formato e as vozes, mostra o custo da narração e pede o seu ok antes de gastar.
+## What it costs
 
-## Se você usa outra IA
+offcamera is free. Fish charges US$ 15 per million bytes of text on S3 Pro. A 40-second narration has 750 to 950 bytes: a little over one cent. [Official pricing](https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits).
 
-| IA | Como usar |
+Audio from the free plan on the Fish site is for non-commercial use only. Check [their terms](https://fish.audio/plan/) before monetizing.
+
+## Troubleshooting
+
+| What you see | What to do |
 | --- | --- |
-| Codex | Clone em `~/.codex/skills/canal-dark`, ou abra a pasta e peça para seguir o `AGENTS.md`. |
-| Gemini CLI e Cursor | Abra a pasta e peça: “Leia AGENTS.md e crie um vídeo sobre este assunto”. |
+| Any installation error | `npm run check` |
+| `/offcamera` does not show up | Close and reopen Claude Code. The folder must be `.claude/skills/offcamera`. |
+| HTTP 401 when narrating | Wrong key: create another one and paste it into `.env`. |
+| HTTP 402 when narrating | No API credit left at Fish. |
+| The voice misreads a name | Spell it the way it sounds, only in `script.txt`. |
 
-## Formatos
+## Doing it by hand
 
-| Formato | Bom para |
+Your AI runs all of this for you. Step by step, it is:
+
+```sh
+node new.mjs my-video --format explainer
+node voice/narrate.mjs projects/my-video/script.txt --out projects/my-video/voiceover.mp3 --dry-run
+node photos.mjs search "volcano eruption" --project projects/my-video
+node stills.mjs projects/my-video/index.html
+node serve.mjs projects/my-video --open
+node render.mjs projects/my-video/index.html
+```
+
+| Command | What it does |
 | --- | --- |
-| Explicativo 16:9 | conceito, número, comparação |
-| Quadro de investigação 9:16 ou 16:9 | caso, crime, pistas |
-| Mapa de satélite | lugar, rota, desastre |
-| Iceberg | lista do conhecido ao obscuro |
+| `new.mjs` | Creates the project, wired to the engine. `--lang pt` for Portuguese. |
+| `narrate.mjs` | Generates the voice and the time of every word. With `--dry-run` it only shows the cost. |
+| `photos.mjs` | Finds openly licensed photos on Wikimedia Commons and Openverse and records each credit. |
+| `stills.mjs` | Takes one frame per scene and builds `sheet.jpg`. |
+| `render.mjs` | Exports the MP4. Needs [FFmpeg](https://ffmpeg.org/download.html), as do the board, map and iceberg formats. |
 
-Quer um formato específico? Diga no pedido: “estilo quadro, em 16:9”.
+Your videos live in `projects/`, outside Git.
 
-## Vozes
+## Inside the repo
 
-Quatro vozes brasileiras já vêm com nome: `narrador`, `segunda`, `calmo` e `mulher`. Sem escolher nada, a skill usa `narrador` e, quando há conversa, `segunda`.
-
-Para usar outra, copie o ID na biblioteca da Fish e passe no lugar do nome, ou acrescente em [voz/vozes.json](voz/vozes.json). Antes, confira os direitos da voz: há clones de personagens e de pessoas reais na biblioteca.
-
-No roteiro, a direção vai entre colchetes:
-
-```text
-<|speaker:0|>[com curiosidade] O que essa pista revela?
-<|speaker:1|>[com calma] Observe a data do documento.
-```
-
-```sh
-npm run narrar -- projeto/roteiro.txt --saida projeto/voiceover.mp3 --seco
-```
-
-Com `--seco` ele só mostra as vozes e o custo. Tire o `--seco` para gerar de verdade. Velocidade, corte de silêncio e o resto estão no [guia de voz](voz/guia.md).
-
-## Quanto custa
-
-No S3 Pro, a Fish cobra US$ 15 por milhão de bytes de texto. Uma narração de 40 segundos tem uns 800 bytes, pouco mais de um centavo de dólar. [Preço oficial](https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits).
-
-O áudio do plano grátis do site é só para uso não comercial. Se for monetizar, confira as [condições da Fish](https://fish.audio/plan/).
-
-## Deu problema?
-
-| O que apareceu | O que fazer |
+| Folder | What is in it |
 | --- | --- |
-| Qualquer erro na instalação | `npm run checar` |
-| A skill não aparece no Claude Code | Feche e abra o Claude Code. Confira se a pasta é `.claude/skills/canal-dark`. |
-| HTTP 401 ao narrar | Chave errada: crie outra e cole de novo no `.env`. |
-| HTTP 402 ao narrar | Sem saldo de API na Fish. |
-| A voz saiu diferente do esperado | Confira o nome do modelo: a Fish não avisa quando ele está errado. |
+| `SKILL.md` | The workflow the AI follows |
+| `formats/` | The two engines, templates and guides ([explainer](formats/explainer/guide.md), [board, map and iceberg](formats/mural/guide.md)) |
+| `voice/` | Narration and its helpers ([guide](voice/guide.md)) |
+| `examples/` | Nine videos that play in the browser |
+| `forks/` | Optional tools, cloned only if you choose them |
 
-## Conferência e exportação
+## License
 
-```sh
-node stills.mjs projeto/index.html
-node stills.mjs projeto/index.html 600 1980 4200
-```
-
-Um comando atende aos dois motores. Sem tempos, são doze amostras; argumentos de tempo são milissegundos. O resultado é `folha.jpg` e `quadros/*.png` na pasta do HTML, com proporção preservada. Abra os arquivos e confira imagens, legibilidade, cortes e sincronização. A trava portável limita duas instâncias:
-
-```sh
-node trava.mjs "node stills.mjs projeto/index.html"
-```
-
-Somente se quiser MP4, com FFmpeg no PATH ou `FFMPEG` apontando para ele:
-
-```sh
-node render.mjs projeto/index.html
-```
-
-Gera `projeto/filme.mp4` a 30 fps, com áudio e proporção do filme. Não sobrescreve MP4 existente. O wrapper `node formatos/mural/render.cjs projeto --stills 1,5,12` continua disponível, com seus tempos em segundos; prefira o comando único da raiz.
-
-## Conteúdo e licenças
-
-`SKILL.md` contém o fluxo; `formatos/` contém os dois motores e modelos; `voz/` reúne narração e auxiliares; `exemplos/` contém cinco vídeos navegáveis; `test/` e `decisoes/` registram verificações e decisões novas. [Forks opcionais](forks/README.md) só são clonados quando escolhidos, em subpastas ignoradas.
-
-Código próprio de Kauã Miguel sob [MIT](LICENSE). Recursos têm licenças próprias em [CREDITOS.md](CREDITOS.md), incluindo a licença não confirmada do print de e-mail e a origem das ilustrações. O `.gitignore` não elimina obrigações de terceiros. Leia os créditos antes de redistribuir ou monetizar.
+The code is [MIT](LICENSE), by Kauã Miguel ([@Kc1t](https://github.com/Kc1t)). Photos, voices, logos and illustrations keep their own licenses, listed in [CREDITS.md](CREDITS.md). Read it before redistributing or monetizing the examples.

@@ -1,11 +1,12 @@
+projects/
 node_modules/
 .env
 .env.*
-!.env.exemplo
+!.env.example
 forks/*/
 !forks/README.md
 out/
-quadros/
+frames/
 __pycache__/
 *.pyc
-formatos/mural/assets/tiles/
+formats/mural/assets/tiles/

@@ -1,5 +1,10 @@
-# Instruções para agentes
+# Instructions for agents
 
-Qualquer IA de código deve ler e seguir [SKILL.md](SKILL.md) antes de trabalhar nesta pasta. Isso inclui Claude Code, Codex, Gemini CLI e Cursor, independentemente da descoberta automática de arquivos de instrução.
+Any coding AI must read and follow [SKILL.md](SKILL.md) before working in this folder. That includes Claude Code, Codex, Gemini CLI and Cursor, whether or not they discover instruction files on their own.
 
-Preserve os exemplos. Use `--seco` para validar narração sem gastar crédito. Não faça commit, publique, clone forks ou gere áudio pago sem autorização da pessoa. MP4 somente a pedido. Português com acentos, sem emoji ou travessão; comentários de código, quando necessários, em uma linha com `//` nos arquivos JavaScript.
+- Leave `examples/` untouched. New videos go in `projects/`.
+- Use `--dry-run` to check a narration without spending credit.
+- Do not commit, publish, clone forks or generate paid audio without the person's permission.
+- Export MP4 only when asked.
+- Never print, open or copy the key in `.env`, and never ask for it in the chat.
+- Talk to the person in their language. Code and code comments stay in English, in one-line `//` comments.

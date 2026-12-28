@@ -1,0 +1,62 @@
+{
+  "assets/plane.jpg": {
+    "credit": "Wilfredo Rodríguez (Wilfredor) / CC0",
+    "title": "Airplane contrail over Quebec City",
+    "page": "https://commons.wikimedia.org/wiki/File:Airplane_contrail_over_Quebec_City.jpg",
+    "origin": "Wikimedia Commons"
+  },
+  "assets/engines.jpg": {
+    "credit": "Simons/Staff Sgt. / Public domain",
+    "title": "C-141 Starlifter contrail",
+    "page": "https://commons.wikimedia.org/wiki/File:C-141_Starlifter_contrail.jpg",
+    "origin": "Wikimedia Commons"
+  },
+  "assets/coast.jpg": {
+    "credit": "Cyr~commonswiki / CC BY-SA 3.0",
+    "title": "Airplane contrail",
+    "page": "https://commons.wikimedia.org/wiki/File:Airplane_contrail.jpg",
+    "origin": "Wikimedia Commons"
+  },
+  "assets/crossing.jpg": {
+    "credit": "Seth Showalter / CC0",
+    "title": "Blue Sky",
+    "page": "https://stocksnap.io/photo/blue-sky-3YHGXNVZ4X",
+    "origin": "stocksnap"
+  },
+  "assets/turbine.jpg": {
+    "credit": "Olivier Cleynen / CC BY 4.0",
+    "title": "CFM56 below the wing of a Lufthansa A320",
+    "page": "https://commons.wikimedia.org/wiki/File:CFM56_below_the_wing_of_a_Lufthansa_A320.jpg",
+    "origin": "Wikimedia Commons"
+  },
+  "assets/jumbo.jpg": {
+    "credit": "Sergey Kustov / CC BY-SA 3.0",
+    "title": "Qantas Boeing 747-400 VH-OJU over Starbeyevo Kustov",
+    "page": "https://commons.wikimedia.org/wiki/File:Qantas_Boeing_747-400_VH-OJU_over_Starbeyevo_Kustov.jpg",
+    "origin": "Wikimedia Commons"
+  },
+  "assets/thick.jpg": {
+    "credit": "Staff Sgt. Kevin L. Bishop / Public domain",
+    "title": "Mig-29s intercepeted by F-15s - DF-ST-90-05759",
+    "page": "https://commons.wikimedia.org/wiki/File:Mig-29s_intercepeted_by_F-15s_-_DF-ST-90-05759.jpg",
+    "origin": "Wikimedia Commons"
+  },
+  "assets/breath.jpg": {
+    "credit": "Alain Wong alainwong / CC0",
+    "title": "Snowboarders breath on a cold day (Unsplash)",
+    "page": "https://commons.wikimedia.org/wiki/File:Snowboarders_breath_on_a_cold_day_(Unsplash).jpg",
+    "origin": "Wikimedia Commons"
+  },
+  "assets/cloud.jpg": {
+    "credit": "PiccoloNamek / CC BY-SA 3.0",
+    "title": "CirrusField-color",
+    "page": "https://commons.wikimedia.org/wiki/File:CirrusField-color.jpg",
+    "origin": "Wikimedia Commons"
+  },
+  "assets/short.jpg": {
+    "credit": "Yannkemper / CC0",
+    "title": "Airplane!",
+    "page": "https://commons.wikimedia.org/wiki/File:Airplane!.jpg",
+    "origin": "Wikimedia Commons"
+  }
+}

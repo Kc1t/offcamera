@@ -1,6 +1,0 @@
-{
-  "narrador": { "id": "1d8cb595b6284ff7aa7e8fec7b93249d", "nome": "Modelo 01", "uso": "Narrador principal, firme e com energia" },
-  "segunda": { "id": "282a4701347a4639a7d945d05f6782ed", "nome": "mktttt", "uso": "Segunda voz, que pergunta e reage" },
-  "calmo": { "id": "7f32055203e843e5be0943fb5e488a16", "nome": "homem careca 35 anos", "uso": "Narração calma e séria" },
-  "mulher": { "id": "14caf3213e5a48148059562e7c2f9316", "nome": "mulher carioca", "uso": "Voz feminina, tom de conversa" }
-}

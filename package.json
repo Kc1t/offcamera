@@ -1,6 +1,7 @@
 {
-  "name": "canal-dark",
+  "name": "offcamera",
   "version": "1.0.0",
+  "description": "Give your coding AI a topic, get a faceless narrated video. No camera, no editor.",
   "private": true,
   "type": "module",
   "license": "MIT",
@@ -8,14 +9,14 @@
     "node": ">=22"
   },
   "scripts": {
-    "checar": "node checar.mjs",
-    "exemplo": "node servir.mjs --abrir",
-    "narrar": "node voz/narrar.mjs",
+    "check": "node check.mjs",
+    "examples": "node serve.mjs --open",
+    "serve": "node serve.mjs",
+    "narrate": "node voice/narrate.mjs",
     "stills": "node stills.mjs",
     "render": "node render.mjs",
     "test": "node --test",
-    "servir": "node servir.mjs",
-    "test:navegador": "node trava.mjs \"node verificar-navegador.mjs\""
+    "test:browser": "node lock.mjs \"node verify-browser.mjs\""
   },
   "dependencies": {
     "playwright": "1.61.1"

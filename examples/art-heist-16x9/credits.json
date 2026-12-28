@@ -1,0 +1,44 @@
+{
+  "assets/courtyard.jpg": {
+    "credit": "P. Hughes / CC BY 4.0",
+    "title": "Boston - Isabella Stewart Gardner Museum courtyard",
+    "page": "https://commons.wikimedia.org/wiki/File:Boston_-_Isabella_Stewart_Gardner_Museum_courtyard.jpg",
+    "origin": "Wikimedia Commons"
+  },
+  "assets/concert.jpg": {
+    "credit": "Johannes Vermeer / Public domain",
+    "title": "Vermeer The Concert",
+    "page": "https://commons.wikimedia.org/wiki/File:Vermeer_The_Concert.jpg",
+    "origin": "Wikimedia Commons"
+  },
+  "assets/storm.jpg": {
+    "credit": "Rembrandt / Public domain",
+    "title": "Rembrandt Christ in the Storm on the Lake of Galilee",
+    "page": "https://commons.wikimedia.org/wiki/File:Rembrandt_Christ_in_the_Storm_on_the_Lake_of_Galilee.jpg",
+    "origin": "Wikimedia Commons"
+  },
+  "assets/manet.jpg": {
+    "credit": "Édouard Manet / Public domain",
+    "title": "Édouard Manet Chez Tortoni",
+    "page": "https://commons.wikimedia.org/wiki/File:%C3%89douard_Manet_Chez_Tortoni.jpg",
+    "origin": "Wikimedia Commons"
+  },
+  "assets/couple.jpg": {
+    "credit": "Rembrandt / Public domain",
+    "title": "A lady and gentleman in black, by Rembrandt",
+    "page": "https://commons.wikimedia.org/wiki/File:A_lady_and_gentleman_in_black,_by_Rembrandt.jpg",
+    "origin": "Wikimedia Commons"
+  },
+  "assets/poster.jpg": {
+    "credit": "Federal Bureau of Investigation / Public domain",
+    "title": "Isabella Stewart Gardner Museum theft, FBI 'Seeking Information' poster 2013, 5 Degas sketches",
+    "page": "https://commons.wikimedia.org/wiki/File:Isabella_Stewart_Gardner_Museum_theft,_FBI_%27Seeking_Information%27_poster_2013,_5_Degas_sketches.jpg",
+    "origin": "Wikimedia Commons"
+  },
+  "assets/frames.jpg": {
+    "credit": "Federal Bureau of Investigation / Public domain",
+    "title": "Empty Frames at Isabella Stewart Gardner Museum",
+    "page": "https://commons.wikimedia.org/wiki/File:Empty_Frames_at_Isabella_Stewart_Gardner_Museum.jpg",
+    "origin": "Wikimedia Commons"
+  }
+}

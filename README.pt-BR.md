@@ -1,0 +1,159 @@
+<p align="center"><img src="media/banner.jpg" alt="offcamera: passe um assunto para a sua IA e receba um vídeo narrado"></p>
+
+<p align="center"><a href="README.md">English</a> · <b>Português</b></p>
+
+Passe um assunto para a sua IA de código. Ela pesquisa, escreve o roteiro, narra, acha as fotos e edita o vídeo. Você não grava nada.
+
+A voz é o S3 Pro da [Fish Audio](https://fish.audio/), e cada cena entra na palavra certa da fala. Funciona no Claude Code, no Codex, no Gemini CLI, no Cursor e em qualquer IA de código que leia arquivos.
+
+<table>
+  <tr>
+    <td width="50%"><img src="media/wannacry.gif" alt="Explicativo sobre o WannaCry"><br><b>Explicativo</b><br><code>/offcamera o vírus que parou hospitais em 2017</code></td>
+    <td width="50%"><img src="media/just-a-prompt.gif" alt="Quadro de investigação com vídeos"><br><b>Quadro de investigação</b><br><code>/offcamera o vulcão de Tonga, estilo quadro</code></td>
+  </tr>
+</table>
+
+Os GIFs não têm som. Para ouvir a narração, rode `npm run examples` depois de instalar. Não precisa de chave.
+
+## Instalação
+
+Você precisa do [Node.js 22 ou mais novo](https://nodejs.org) e do [Git](https://git-scm.com/downloads).
+
+### O jeito fácil: peça para a sua IA
+
+Cole isto no Claude Code:
+
+```text
+Instala a skill de https://github.com/Kc1t/offcamera na minha pasta de skills do Claude Code, com o nome "offcamera". Roda o npm install dentro dela e copia o .env.example para .env. Me diz onde ficou o arquivo .env para eu colar a minha chave. Nunca me peça a chave no chat.
+```
+
+Depois:
+
+1. Crie uma chave em [fish.audio/app/developers/api-keys](https://fish.audio/app/developers/api-keys), do tipo **Scoped**, com a permissão **Standard Inference**.
+2. Cole no arquivo `.env`, depois de `FISH_API_KEY=`.
+3. Peça para a IA rodar `npm run check` na pasta da skill.
+4. Feche e abra o Claude Code.
+
+### Na mão
+
+Mac e Linux:
+
+```sh
+git clone https://github.com/Kc1t/offcamera.git ~/.claude/skills/offcamera
+cd ~/.claude/skills/offcamera
+npm install
+cp .env.example .env
+npm run check
+```
+
+Windows (PowerShell):
+
+```powershell
+git clone https://github.com/Kc1t/offcamera.git "$HOME\.claude\skills\offcamera"
+cd "$HOME\.claude\skills\offcamera"
+npm install
+copy .env.example .env
+npm run check
+```
+
+O `npm run check` diz o que falta e qual comando resolve. Se você não tem Chrome nem Edge, rode também `npx playwright install chromium`.
+
+### Outras IAs
+
+| IA | Como usar |
+| --- | --- |
+| Codex | Clone em `~/.codex/skills/offcamera`, ou abra a pasta e peça para seguir o `AGENTS.md`. |
+| Gemini CLI e Cursor | Abra a pasta e peça: "Leia AGENTS.md e faça um vídeo sobre este assunto". |
+
+## Peça um vídeo
+
+```text
+/offcamera a história do vírus que parou hospitais em 2017
+```
+
+Só o assunto basta. A IA escolhe o formato e a voz, mostra o roteiro e o preço da narração e espera o seu ok antes de gastar. Quer algo específico? Diga no pedido: "estilo quadro, vertical, 60 segundos". O vídeo sai no idioma do pedido.
+
+## Formatos
+
+| | Formato | Bom para |
+| --- | --- | --- |
+| <img src="media/contrails.gif" width="300" alt="Explicativo sobre rastros de avião"> | **Explicativo**, 16:9 | conceito, número, comparação |
+| <img src="media/xz-noir.gif" width="150" alt="Caso xz no quadro"> | **Quadro de investigação**, 16:9 ou 9:16 | caso, crime, pistas |
+| <img src="media/iceberg.gif" width="150" alt="Iceberg dos bugs mais caros"> | **Iceberg**, 9:16 | lista do conhecido ao obscuro |
+| <img src="media/map.jpg" width="150" alt="Mapa de satélite"> | **Mapa de satélite**, 9:16 ou 16:9 | lugar, rota, desastre |
+
+O repositório traz nove exemplos prontos: sete em português e dois em inglês.
+
+## Vozes
+
+| Português | Inglês | Boa para |
+| --- | --- | --- |
+| `narrador` | `narrator` | a maioria dos vídeos |
+| `segunda` | `second` | segunda voz, que pergunta e reage |
+| `detetive` | `detective` | investigação e suspense |
+| `calmo` | `calm` | tom lento e sério |
+| `mulher` | `woman` | narração feminina |
+
+Para usar outra, copie o ID na biblioteca da Fish e passe no lugar do nome, ou acrescente em [voice/voices.json](voice/voices.json). Antes, confira os direitos: há clones de personagens e de pessoas reais na biblioteca.
+
+No roteiro, a direção vai entre colchetes:
+
+```text
+<|speaker:0|>[com curiosidade] O que essa pista revela?
+<|speaker:1|>[com calma] Observe a data do documento.
+```
+
+## Quanto custa
+
+A offcamera é grátis. No S3 Pro, a Fish cobra US$ 15 por milhão de bytes de texto. Uma narração de 40 segundos tem entre 750 e 950 bytes: pouco mais de um centavo de dólar. [Preço oficial](https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits).
+
+O áudio do plano grátis do site é só para uso não comercial. Confira as [condições da Fish](https://fish.audio/plan/) antes de monetizar.
+
+## Deu problema?
+
+| O que apareceu | O que fazer |
+| --- | --- |
+| Qualquer erro na instalação | `npm run check` |
+| `/offcamera` não aparece | Feche e abra o Claude Code. A pasta tem que ser `.claude/skills/offcamera`. |
+| HTTP 401 ao narrar | Chave errada: crie outra e cole no `.env`. |
+| HTTP 402 ao narrar | Sem saldo de API na Fish. |
+| A voz lê um nome errado | Escreva como se fala, só no `script.txt`. Exemplo: "Clód" para Claude. |
+
+## Fazendo na mão
+
+A sua IA roda tudo isso sozinha. Passo a passo, é assim:
+
+```sh
+node new.mjs meu-video --format explainer --lang pt
+node voice/narrate.mjs projects/meu-video/script.txt --out projects/meu-video/voiceover.mp3 --dry-run
+node photos.mjs search "volcano eruption" --project projects/meu-video
+node stills.mjs projects/meu-video/index.html
+node serve.mjs projects/meu-video --open
+node render.mjs projects/meu-video/index.html
+```
+
+| Comando | O que faz |
+| --- | --- |
+| `new.mjs` | Cria o projeto já ligado ao motor. |
+| `narrate.mjs` | Gera a voz e o tempo de cada palavra. Com `--dry-run`, só mostra o custo. |
+| `photos.mjs` | Busca fotos de licença livre no Wikimedia Commons e no Openverse e guarda o crédito de cada uma. |
+| `stills.mjs` | Tira um quadro por cena e monta a `sheet.jpg`. |
+| `render.mjs` | Exporta o MP4. Precisa do [FFmpeg](https://ffmpeg.org/download.html), assim como o quadro, o mapa e o iceberg. |
+
+Seus vídeos ficam em `projects/`, fora do Git.
+
+## O que tem no repositório
+
+| Pasta | O que tem |
+| --- | --- |
+| `SKILL.md` | O passo a passo que a IA segue |
+| `formats/` | Os dois motores, os modelos e os guias |
+| `voice/` | A narração e os auxiliares |
+| `examples/` | Nove vídeos que tocam no navegador |
+| `forks/` | Ferramentas opcionais, clonadas só se você escolher |
+
+O código e os guias estão em inglês.
+
+## Licença
+
+O código é [MIT](LICENSE), de Kauã Miguel ([@Kc1t](https://github.com/Kc1t)). Fotos, vozes, logos e ilustrações têm licenças próprias, listadas em [CREDITS.md](CREDITS.md). Leia antes de redistribuir ou monetizar os exemplos.
