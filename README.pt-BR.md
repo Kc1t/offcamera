@@ -6,6 +6,49 @@ Passe um assunto para a sua IA de código. Ela pesquisa, escreve o roteiro, narr
 
 A voz é o S3 Pro da [Fish Audio](https://fish.audio/), e cada cena entra na palavra certa da fala. Funciona no Claude Code, no Codex, no Gemini CLI, no Cursor e em qualquer IA de código que leia arquivos.
 
+## Instalação
+
+Não precisa instalar nada antes. Copie o texto no seu idioma e cole no Claude Code, no Codex ou em outra IA que rode comandos no seu computador:
+
+<details open>
+<summary><b>Português (Brasil)</b></summary>
+
+```text
+Instale a skill offcamera para mim: https://github.com/Kc1t/offcamera
+
+1. Veja qual IA você é e qual é o meu sistema. Coloque a skill na sua pasta de skills, com o nome offcamera. Se eu não tiver o Git, baixe o ZIP.
+2. Leia a parte "Setup" do SKILL.md dela e instale o que faltar no meu computador, como o Node.js e o FFmpeg. Avise-me antes de instalar cada programa.
+3. Quando estiver tudo pronto, pergunte se pode abrir o arquivo .env, onde eu vou colar a minha chave da Fish Audio.
+4. Depois que eu colar a chave e salvar, teste e diga se funcionou.
+
+Eu não sou programador: use palavras simples e explique um passo por vez. Nunca peça a minha chave no chat.
+```
+
+</details>
+
+<details>
+<summary><b>English</b></summary>
+
+```text
+Install the offcamera skill for me: https://github.com/Kc1t/offcamera
+
+1. Check which AI you are and which system I use. Put the skill in your own skills folder, named offcamera. If I don't have Git, download the ZIP.
+2. Read the "Setup" part of its SKILL.md and install whatever is missing on my computer, like Node.js and FFmpeg. Tell me before each program.
+3. When everything is ready, ask me if you can open the .env file, where I will paste my Fish Audio key.
+4. After I paste it and save, test it and tell me if it worked.
+
+I'm not a programmer: use simple words, one step at a time. Never ask for my key in the chat.
+```
+
+</details>
+
+Quando ela perguntar do arquivo `.env`:
+
+1. Crie uma chave em [fish.audio/app/developers/api-keys](https://fish.audio/app/developers/api-keys), do tipo **Scoped**, com a permissão **Standard Inference**.
+2. Diga que sim, cole a chave no arquivo que abriu, depois de `FISH_API_KEY=`, e salve.
+3. Avise a IA que salvou. Ela confere se está tudo funcionando.
+4. Feche e abra a sua IA.
+
 ## Estilos
 
 <table>
@@ -27,26 +70,9 @@ Todo estilo funciona em português, inglês ou outro idioma. Explicativo, desenh
 
 As prévias não têm som. Para ouvir a narração, rode `npm run examples` depois de instalar. Não precisa de chave.
 
-## Instalação
+## Instalar na mão
 
-Você precisa do [Node.js 22 ou mais novo](https://nodejs.org) e do [Git](https://git-scm.com/downloads).
-
-### O jeito fácil: peça para a sua IA
-
-Cole isto no Claude Code:
-
-```text
-Instala a skill de https://github.com/Kc1t/offcamera na minha pasta de skills do Claude Code, com o nome "offcamera". Depois roda npm run setup dentro dela: ele abre o arquivo .env no VS Code para eu mesmo colar a minha chave. Nunca me peça a chave no chat.
-```
-
-Depois:
-
-1. Crie uma chave em [fish.audio/app/developers/api-keys](https://fish.audio/app/developers/api-keys), do tipo **Scoped**, com a permissão **Standard Inference**.
-2. Cole no arquivo que abriu, depois de `FISH_API_KEY=`, e salve.
-3. Avise a IA que salvou. Ela confere se está tudo funcionando.
-4. Feche e abra o Claude Code.
-
-### Na mão
+Você precisa do [Node.js 22 ou mais novo](https://nodejs.org) e, para o estilo quadro e o MP4, do [FFmpeg](https://ffmpeg.org/download.html). O [Git](https://git-scm.com/downloads) é opcional: sem ele, baixe o [ZIP](https://github.com/Kc1t/offcamera/archive/refs/heads/main.zip), extraia, renomeie a pasta para `offcamera` e mova para a pasta de skills.
 
 Mac e Linux:
 
@@ -70,8 +96,9 @@ O `npm run setup` instala as dependências, abre o `.env` no VS Code (ou no seu 
 
 | IA | Como usar |
 | --- | --- |
-| Codex | Clone em `~/.codex/skills/offcamera`, ou abra a pasta e peça para seguir o `AGENTS.md`. |
-| Gemini CLI e Cursor | Abra a pasta e peça: "Leia AGENTS.md e faça um vídeo sobre este assunto". |
+| Codex e Gemini CLI | Coloque a pasta em `~/.agents/skills/offcamera`. |
+| Antigravity | Coloque a pasta em `~/.gemini/config/skills/offcamera`. |
+| Cursor e outras | Abra a pasta e peça: "Leia AGENTS.md e faça um vídeo sobre este assunto". |
 
 ## Peça um vídeo
 

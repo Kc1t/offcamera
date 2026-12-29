@@ -11,7 +11,19 @@ This folder is the base for any coding AI. The Fish voice drives the edit: emoti
 
 ## Setup
 
-If the person asks only for `setup`, or the Fish key is missing or rejected, run `npm run setup` in this folder. It installs what is missing, creates `.env` and opens it in VS Code. Ask the person to paste the key after `FISH_API_KEY=`, save and tell you. Then run `npm run check` and explain the result in plain words. Never read `.env` and never ask for the key in the chat.
+Follow this when the person asks for `setup`, when you are installing the skill for the first time, or when the Fish key is missing or rejected. Talk in plain words, one step at a time, and skip what is already done.
+
+1. **Skills folder.** The skill lives in a folder named `offcamera` inside the skills folder of the AI you are: Claude Code `~/.claude/skills`, Codex and Gemini CLI `~/.agents/skills`, Antigravity `~/.gemini/config/skills`. For another AI, check its documentation. Never overwrite an `offcamera` folder that is already there: it may hold a key and videos.
+2. **Git is optional.** Without it, download `https://github.com/Kc1t/offcamera/archive/refs/heads/main.zip`, unzip it and rename `offcamera-main` to `offcamera`.
+3. **Programs.** Node.js 22 or newer is required. FFmpeg is needed for the investigation boards and MP4. Say what you will install and wait for the ok before each one.
+   - Windows: `winget install --id OpenJS.NodeJS.LTS -e` and `winget install --id Gyan.FFmpeg -e`.
+   - macOS: `brew install node ffmpeg`. Without Homebrew, send the person to https://nodejs.org and https://ffmpeg.org/download.html.
+   - Linux: the package manager of the system. Check that the Node version is 22 or newer.
+   - A terminal that was already open does not see a new program. In PowerShell, reload it with `$env:Path = [Environment]::GetEnvironmentVariable('Path','Machine') + ';' + [Environment]::GetEnvironmentVariable('Path','User')`. If it still is not found, ask the person to close and reopen the AI.
+   - If PowerShell blocks `npm` because scripts are disabled, use `npm.cmd` with the same arguments. Do not change the execution policy.
+4. **Dependencies.** Run `npm install` in this folder, then `npm run check`. Only the key should be missing. If the browser is missing too, run `npx playwright install chromium`.
+5. **Key.** Ask if you can open the `.env` file for the person to paste the key. After the yes, run `npm run setup`: it creates `.env` and opens it in VS Code or in the text editor of the system. Give the link to create the key, https://fish.audio/app/developers/api-keys (type Scoped, permission Standard Inference), and ask the person to paste it after `FISH_API_KEY=`, save and tell you. Never read `.env` and never ask for the key in the chat.
+6. **Test.** Run `npm run check` and explain the result in plain words. If this was a new installation, ask the person to close and reopen the AI, and give one example request to try.
 
 ## Short requests
 
