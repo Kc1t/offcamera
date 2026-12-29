@@ -1,4 +1,4 @@
-<p align="center"><img src="media/banner.jpg" alt="offcamera: passe um assunto para a sua IA e receba um vídeo narrado"></p>
+<p align="center"><img src="media/cover.pt-BR.webp" alt="offcamera: digite um assunto e um estilo e receba um vídeo narrado. Cinco estilos: explicativo, quadro, desenho, iceberg e mapa"></p>
 
 <p align="center"><a href="README.md">English</a> · <b>Português</b></p>
 
@@ -6,14 +6,26 @@ Passe um assunto para a sua IA de código. Ela pesquisa, escreve o roteiro, narr
 
 A voz é o S3 Pro da [Fish Audio](https://fish.audio/), e cada cena entra na palavra certa da fala. Funciona no Claude Code, no Codex, no Gemini CLI, no Cursor e em qualquer IA de código que leia arquivos.
 
+## Estilos
+
 <table>
   <tr>
-    <td width="50%"><img src="media/wannacry.gif" alt="Explicativo sobre o WannaCry"><br><b>Explicativo</b><br><code>/offcamera o vírus que parou hospitais em 2017</code></td>
-    <td width="50%"><img src="media/just-a-prompt.gif" alt="Quadro de investigação com vídeos"><br><b>Quadro de investigação</b><br><code>/offcamera o vulcão de Tonga, estilo quadro</code></td>
+    <td width="50%"><img src="media/wannacry.gif" alt="Explicativo sobre o WannaCry"><br><b>Explicativo</b>: conceito, número, comparação<br><code>/offcamera o vírus que parou hospitais em 2017</code></td>
+    <td width="50%"><img src="media/just-a-prompt.gif" alt="Quadro com vídeos e logos"><br><b>Quadro de investigação</b>: caso, crime, pistas<br><code>/offcamera vídeos feitos só com prompt, estilo quadro</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="media/cartoon.webp" alt="Um homem boceja e o cachorro boceja em seguida"><br><b>Desenho animado</b>: comportamento, dia a dia, curiosidade<br><code>/offcamera por que o bocejo pega, estilo desenho</code></td>
+    <td width="50%"><img src="media/two-voices.webp" alt="Dois personagens conversam sobre o WannaCry"><br><b>Desenho com duas vozes</b>: conversa, cada boca com a sua voz<br><code>/offcamera dois amigos falando do WannaCry, estilo desenho</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="media/map.webp" alt="Mapa de satélite do Krakatoa até Rodrigues"><br><b>Mapa de satélite</b>: lugar, rota, desastre<br><code>/offcamera o vulcão ouvido a 4.800 km, estilo mapa</code></td>
+    <td width="50%"><img src="media/iceberg.webp" alt="Iceberg dos bugs mais caros"><br><b>Iceberg</b>: lista do conhecido ao obscuro<br><code>/offcamera os bugs mais caros, estilo iceberg</code></td>
   </tr>
 </table>
 
-Os GIFs não têm som. Para ouvir a narração, rode `npm run examples` depois de instalar. Não precisa de chave.
+Todo estilo funciona em português, inglês ou outro idioma. Explicativo, desenho e duas vozes saem em 16:9. Quadro e mapa saem em 16:9 ou na vertical. O iceberg é vertical.
+
+As prévias não têm som. Para ouvir a narração, rode `npm run examples` depois de instalar. Não precisa de chave.
 
 ## Instalação
 
@@ -71,18 +83,7 @@ O `npm run check` diz o que falta e qual comando resolve. Se você não tem Chro
 /offcamera a história do vírus que parou hospitais em 2017
 ```
 
-Só o assunto basta. A IA escolhe o formato e a voz, mostra o roteiro e o preço da narração e espera o seu ok antes de gastar. Quer algo específico? Diga no pedido: "estilo quadro, vertical, 60 segundos". O vídeo sai no idioma do pedido.
-
-## Formatos
-
-| | Formato | Bom para |
-| --- | --- | --- |
-| <img src="media/contrails.gif" width="300" alt="Explicativo sobre rastros de avião"> | **Explicativo**, 16:9 | conceito, número, comparação |
-| <img src="media/xz-noir.gif" width="150" alt="Caso xz no quadro"> | **Quadro de investigação**, 16:9 ou 9:16 | caso, crime, pistas |
-| <img src="media/iceberg.gif" width="150" alt="Iceberg dos bugs mais caros"> | **Iceberg**, 9:16 | lista do conhecido ao obscuro |
-| <img src="media/map.jpg" width="150" alt="Mapa de satélite"> | **Mapa de satélite**, 9:16 ou 16:9 | lugar, rota, desastre |
-
-O repositório traz nove exemplos prontos: sete em português e dois em inglês.
+Só o assunto basta. A IA escolhe o estilo e a voz, mostra o roteiro e o preço da narração e espera o seu ok antes de gastar. Quer algo específico? Diga no pedido: "estilo quadro, vertical, 60 segundos". O vídeo sai no idioma do pedido.
 
 ## Vozes
 
@@ -147,9 +148,9 @@ Seus vídeos ficam em `projects/`, fora do Git.
 | Pasta | O que tem |
 | --- | --- |
 | `SKILL.md` | O passo a passo que a IA segue |
-| `formats/` | Os dois motores, os modelos e os guias |
+| `formats/` | Os motores, os modelos e os guias |
 | `voice/` | A narração e os auxiliares |
-| `examples/` | Nove vídeos que tocam no navegador |
+| `examples/` | Onze vídeos que tocam no navegador: nove em português e dois em inglês |
 | `forks/` | Ferramentas opcionais, clonadas só se você escolher |
 
 O código e os guias estão em inglês.

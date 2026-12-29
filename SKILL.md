@@ -1,6 +1,6 @@
 ---
 name: offcamera
-description: Turn a topic into a faceless narrated video with Fish Audio S3 Pro, scenes synced to each spoken word, and one of four styles - explainer, investigation board, satellite map or iceberg. Use when the person asks for a narrated video, short, reel or explainer without recording, in English, Portuguese or another language, or wants to edit a project made with offcamera.
+description: Turn a topic into a faceless narrated video with Fish Audio S3 Pro, scenes synced to each spoken word, and one of five styles - explainer, investigation board, cartoon with characters, satellite map or iceberg. Use when the person asks for a narrated video, short, reel or explainer without recording, in English, Portuguese or another language, or wants to edit a project made with offcamera.
 ---
 
 # offcamera
@@ -21,6 +21,7 @@ Respect the format the person asked for. If there is none, choose by topic and s
 | --- | --- | --- |
 | Concept, comparison, number or curiosity | `explainer` | [Guide](formats/explainer/guide.md) |
 | Case, investigation, clues and timeline | `board-16x9` or `board-9x16` | [Guide](formats/mural/guide.md) |
+| Behavior, everyday life, a funny fact or a dialogue | `cartoon` | [Guide](formats/cartoon/guide.md) |
 | Place, route or geographic event | `map` | [Guide](formats/mural/guide.md) |
 | Layers of knowledge or growing severity | `iceberg` | [Guide](formats/mural/guide.md) |
 
@@ -44,7 +45,7 @@ No emoji and no dashes as punctuation. One line of speech per line in `script.tx
 ```
 
 - **The first sentence is the strongest fact.** No "have you ever wondered", loose date or introduction.
-- **One voice by default.** A second one comes in only if the person asks, or for a character or a real quote. Made-up question and answer dialogue sounds fake.
+- **One voice by default.** A second one comes in only if the person asks, or for a character or a real quote. In `cartoon`, two characters can talk, each with its own voice. In the other formats, made-up question and answer dialogue sounds fake.
 - Short, conversational sentences. Every sentence needs something to show on screen.
 - The ending answers or turns what the first sentence opened.
 - Write years and amounts in digits ("2013", "$500 million"): the voice reads them right and the caption stays clean.
@@ -65,7 +66,7 @@ You get `voiceover.mp3`, `words.json` and `words.js`, with the time of every wor
 
 ## 5. Gather real images
 
-**This is what separates a good video from clip art.** For every concrete thing in the narration, look for a photo before thinking about drawing:
+**This is what separates a good video from clip art.** The exception is `cartoon`, which draws everything: skip to step 6. For every other format, and for every concrete thing in the narration, look for a photo before thinking about drawing:
 
 ```sh
 node photos.mjs search "contrail airplane" --project projects/name
@@ -76,7 +77,7 @@ The search only returns open licenses and builds a numbered sheet in `search/`. 
 
 **The photo must be true to the sentence.** If the voice says "it lasts for hours in humid air", the photo's own description has to support that. If it only illustrates, do not write on screen as if it were proof. Read the source page when in doubt.
 
-Draw only what a photo cannot show: a process, a relation, a number. Never hand-draw a person, face, plane, car or animal out of geometric shapes.
+Draw only what a photo cannot show: a process, a relation, a number. Outside `cartoon`, never hand-draw a person, face, plane, car or animal out of geometric shapes. In `cartoon`, use the ready cast in `formats/cartoon/cast.js` instead of inventing bodies.
 
 ## 6. Build scenes tied to words
 
@@ -102,7 +103,7 @@ node stills.mjs projects/name/index.html 600 1980 4200
 Without times, it takes a frame near the end of each scene, with everything on screen. With times, in milliseconds, it shows that instant. **Open `sheet.jpg` and answer, scene by scene:**
 
 1. Can you tell the topic from the image alone, without reading?
-2. Is there a real photo, or did it turn into a drawing of shapes?
+2. Is there a real photo, or did it turn into a drawing of shapes? In `cartoon`: do the characters act out the sentence, or just stand there?
 3. Does any scene look like the previous one? Is any frame empty, dark or with a small subject?
 4. Does the caption or the credit cover something? Is any text cut?
 5. Does the on-screen text repeat the voice?

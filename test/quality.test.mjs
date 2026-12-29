@@ -44,7 +44,7 @@ test('Captions respect sentence ends and the letter limit', () => {
   assert.ok(texts.every(x => x.length <= 35), texts.join(' | '));
 });
 
-for (const format of ['explainer', 'board-16x9', 'board-9x16', 'map', 'iceberg'])
+for (const format of ['explainer', 'cartoon', 'board-16x9', 'board-9x16', 'map', 'iceberg'])
   test('A new ' + format + ' project points to files that exist', () => {
     const name = 'automatic-test-' + format, dir = new URL('projects/' + name + '/', root);
     rmSync(dir, { recursive: true, force: true });

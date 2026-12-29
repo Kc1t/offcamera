@@ -7,6 +7,8 @@ Engines and scripts by Kauã Miguel, MIT license in [LICENSE](LICENSE). The expl
 ## Engine assets
 
 - DM Mono and Instrument Serif: SIL Open Font License 1.1. Full texts in `formats/explainer/engine/fonts/`.
+- Poppins Bold: SIL Open Font License 1.1. Full text in `formats/cartoon/fonts/ofl-poppins.txt`.
+- Cartoon characters, animals and props: drawn in code for this project, MIT. The flat style was studied from a third-party drawing skill with no license or author stated; none of its code or drawings is included. Not affiliated with any brand.
 - Lucide icons: ISC, with the original notices in `formats/mural/assets/icons/LICENSE`. Source: https://lucide.dev/license.
 - NASA Blue Marble: public domain. Source: https://visibleearth.nasa.gov/collection/1484/blue-marble. Tiles are not included.
 - `countries.js`: no source or license metadata in the file. Its cartographic origin was not verified, so MIT is not claimed for the geographic data.
@@ -14,7 +16,7 @@ Engines and scripts by Kauã Miguel, MIT license in [LICENSE](LICENSE). The expl
 
 ## Photos in the examples
 
-Color treatment and crops are made by the engine. Texts of the licenses: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The GIFs and the banner in `media/` are frames of these same examples and follow the same credits.
+Color treatment and crops are made by the engine. Texts of the licenses: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The animations in `media/` are frames of these same examples and follow the same credits. The map one uses the NASA Blue Marble.
 
 ### contrails-16x9
 
@@ -61,7 +63,7 @@ The poster also reproduces works by Degas, in the public domain.
 - `tonga.jpg`, `tonga2.jpg`, `iceberg.jpg`, `iceberg2.jpg`, `xz.jpg`, `capital2.jpg`: frame strips of videos made with this skill. Tonga uses the NASA Blue Marble and, in one passage, the Himawari-8 photo by JMA / NASA SPoRT, CC BY 4.0: https://commons.wikimedia.org/wiki/File:Tonga_Volcano_Eruption_2022-01-15_0450Z.jpg. The others follow the credits of the xz, Capital One and iceberg examples.
 - Logos of Claude Code, Codex, Antigravity, YouTube, TikTok and Instagram: brands of their companies, used only to identify the service mentioned. They are not under the MIT license.
 
-### wannacry-16x9, nothing-recorded-16x9 and iceberg
+### wannacry-16x9, nothing-recorded-16x9, iceberg, yawn-16x9 and two-voices-16x9
 
 Own drawings in SVG and canvas. The WannaCry map uses the same `countries.js`, with the caveat above.
 

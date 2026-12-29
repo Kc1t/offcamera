@@ -1,4 +1,4 @@
-<p align="center"><img src="media/banner.jpg" alt="offcamera: give your AI a topic, get a narrated video"></p>
+<p align="center"><img src="media/cover.webp" alt="offcamera: type a topic and a style, get a narrated video. Five styles: explainer, board, cartoon, iceberg and map"></p>
 
 <p align="center"><b>English</b> · <a href="README.pt-BR.md">Português</a></p>
 
@@ -6,14 +6,26 @@ Give your coding AI a topic. It researches, writes the script, narrates it, find
 
 The voice is [Fish Audio](https://fish.audio/) S3 Pro, and every scene lands on the exact word that names it. Works with Claude Code, Codex, Gemini CLI, Cursor and any coding AI that can read files.
 
+## Styles
+
 <table>
   <tr>
-    <td width="50%"><img src="media/contrails.gif" alt="Explainer about why planes leave white lines"><br><b>Explainer</b><br><code>/offcamera why planes leave white lines in the sky</code></td>
-    <td width="50%"><img src="media/art-heist.gif" alt="Investigation board about the Gardner Museum heist"><br><b>Investigation board</b><br><code>/offcamera the $500 million art heist, board style</code></td>
+    <td width="50%"><img src="media/contrails.gif" alt="Explainer about the white lines planes leave"><br><b>Explainer</b>: a concept, a number, a comparison<br><code>/offcamera why planes leave white lines in the sky</code></td>
+    <td width="50%"><img src="media/art-heist.gif" alt="Investigation board about the Gardner Museum heist"><br><b>Investigation board</b>: a case, a crime, clues<br><code>/offcamera the $500 million art heist, board style</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="media/cartoon.webp" alt="A man yawns and his dog yawns after him"><br><b>Cartoon</b>: behavior, everyday life, a funny fact<br><code>/offcamera why yawning is contagious, cartoon style</code></td>
+    <td width="50%"><img src="media/two-voices.webp" alt="Two cartoon characters talk about WannaCry"><br><b>Cartoon with two voices</b>: a conversation, each mouth with its own voice<br><code>/offcamera two friends talk about WannaCry, cartoon style</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="media/map.webp" alt="Satellite map from Krakatoa to Rodrigues"><br><b>Satellite map</b>: a place, a route, a disaster<br><code>/offcamera the volcano heard 4,800 km away, map style</code></td>
+    <td width="50%"><img src="media/iceberg.webp" alt="Iceberg of the most expensive bugs"><br><b>Iceberg</b>: a list from well known to obscure<br><code>/offcamera the most expensive bugs, iceberg style</code></td>
   </tr>
 </table>
 
-The GIFs are silent. To hear the narration, run `npm run examples` after installing. No key needed.
+Any style works in English, Portuguese or another language. Explainer, cartoon and two voices are 16:9. Board and map go 16:9 or vertical. Iceberg is vertical.
+
+The previews are silent. To hear the narration, run `npm run examples` after installing. No key needed.
 
 ## Install
 
@@ -71,18 +83,7 @@ npm run check
 /offcamera the virus that shut down hospitals in 2017
 ```
 
-The topic is enough. The AI picks the format and the voice, shows you the script and the price of the narration, and waits for your ok before spending anything. Want something specific? Say it: "board style, vertical, 60 seconds, in Portuguese".
-
-## Formats
-
-| | Format | Good for |
-| --- | --- | --- |
-| <img src="media/wannacry.gif" width="300" alt="WannaCry explainer"> | **Explainer**, 16:9 | a concept, a number, a comparison |
-| <img src="media/just-a-prompt.gif" width="300" alt="Investigation board with videos"> | **Investigation board**, 16:9 or 9:16 | a case, a crime, clues |
-| <img src="media/iceberg.gif" width="150" alt="Iceberg of the most expensive bugs"> | **Iceberg**, 9:16 | a list from well known to obscure |
-| <img src="media/map.jpg" width="150" alt="Satellite map"> | **Satellite map**, 9:16 or 16:9 | a place, a route, a disaster |
-
-The repo ships nine finished examples: two in English and seven in Portuguese.
+The topic is enough. The AI picks the style and the voice, shows you the script and the price of the narration, and waits for your ok before spending anything. Want something specific? Say it: "board style, vertical, 60 seconds, in Portuguese".
 
 ## Voices
 
@@ -147,9 +148,9 @@ Your videos live in `projects/`, outside Git.
 | Folder | What is in it |
 | --- | --- |
 | `SKILL.md` | The workflow the AI follows |
-| `formats/` | The two engines, templates and guides ([explainer](formats/explainer/guide.md), [board, map and iceberg](formats/mural/guide.md)) |
+| `formats/` | The engines, templates and guides ([explainer](formats/explainer/guide.md), [cartoon](formats/cartoon/guide.md), [board, map and iceberg](formats/mural/guide.md)) |
 | `voice/` | Narration and its helpers ([guide](voice/guide.md)) |
-| `examples/` | Nine videos that play in the browser |
+| `examples/` | Eleven videos that play in the browser: two in English and nine in Portuguese |
 | `forks/` | Optional tools, cloned only if you choose them |
 
 ## License

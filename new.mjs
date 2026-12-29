@@ -7,6 +7,7 @@ import { fileURLToPath } from 'node:url';
 const ROOT = fileURLToPath(new URL('.', import.meta.url));
 const FORMATS = {
   explainer: { template: 'formats/explainer/template', film: 'scenes.js' },
+  cartoon: { template: 'formats/cartoon/template', film: 'scenes.js' },
   'board-16x9': { template: 'formats/mural/template/board-16x9', film: 'film.js', vertical: false },
   'board-9x16': { template: 'formats/mural/template/board-9x16', film: 'film.js', vertical: true },
   map: { template: 'formats/mural/template/map', film: 'film.js' },

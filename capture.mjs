@@ -10,7 +10,7 @@ const SAMPLES = 12, MAX_FRAMES = 24;
 const HOST = '127.0.0.1';
 const TYPES = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css',
-  '.mjs': 'text/javascript', '.woff2': 'font/woff2', '.mp3': 'audio/mpeg',
+  '.mjs': 'text/javascript', '.woff2': 'font/woff2', '.ttf': 'font/ttf', '.mp3': 'audio/mpeg',
   '.json': 'application/json', '.txt': 'text/plain; charset=utf-8', '.png': 'image/png',
   '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.svg': 'image/svg+xml',
   '.mp4': 'video/mp4', '.webm': 'video/webm', '.wav': 'audio/wav', '.gif': 'image/gif',

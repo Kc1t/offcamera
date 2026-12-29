@@ -1,0 +1,3 @@
+<|speaker:0|>[urgente, rápido] Um cara de 22 anos parou um ataque hacker que tava travando o mundo. Gastando dez dólares.
+<|speaker:1|>[chocado] Dez dólares?
+<|speaker:0|>[tenso] Maio de 2017. Um vírus chamado WannaCry começa a sequestrar computadores. Ele tranca os arquivos e pede resgate em bitcoin.

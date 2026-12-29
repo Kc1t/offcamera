@@ -146,7 +146,7 @@
     const svg = document.createElementNS(NS, 'svg');
     svg.setAttribute('width', 0); svg.setAttribute('height', 0); svg.setAttribute('aria-hidden', 'true');
     svg.style.position = 'absolute';
-    svg.innerHTML = '<filter id="agua" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".006 .011" numOctaves="2" seed="7" result="n"/><feOffset in="n" result="n2"/><feDisplacementMap in="SourceGraphic" in2="n2" scale="0" xChannelSelector="R" yChannelSelector="G"/></filter>';
+    svg.innerHTML = '<filter id="water" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".006 .011" numOctaves="2" seed="7" result="n"/><feOffset in="n" result="n2"/><feDisplacementMap in="SourceGraphic" in2="n2" scale="0" xChannelSelector="R" yChannelSelector="G"/></filter>';
     document.body.append(svg);
     stage.style.filter = 'url(#water)';
     const [shift, wave] = [svg.querySelector('feOffset'), svg.querySelector('feDisplacementMap')];
@@ -157,7 +157,7 @@
     };
   }
 
-  async function film({audio, scenes, images = {}, videos = {}, effects = [], caption = false, water = 0}) {
+  async function film({audio, scenes, images = {}, videos = {}, effects = [], caption = false, water = 0, flat = false}) {
     const scene = plan(scenes);
     const stage = document.createElement('canvas');
     stage.width = W; stage.height = H; stage.id = 'stage';
@@ -191,7 +191,7 @@
       Promise.all(Object.entries(images).map(loadImage)), ready,
       ...clipes.map(c => c.ready),
       document.fonts.load('40px "DM Mono"'), document.fonts.load('italic 180px "Instrument Serif"'),
-      document.fonts.load('180px "Instrument Serif"')
+      document.fonts.load('180px "Instrument Serif"'), document.fonts.load('700 180px "Poppins Cartoon"')
     ]);
     const media = Object.fromEntries([...pairs, ...clipes.map(c => [c.id, c.video])]);
     const total = sound.duration;
@@ -202,11 +202,11 @@
     let exporting = false;
     function render(t) {
       const { start, paint } = scene(t);
-      background(g, t);
+      if (flat) { g.fillStyle = flat === true ? '#ffffff' : flat; g.fillRect(0, 0, W, H); } else background(g, t);
       g.save();
       paint(g, t - start, media, t);
       g.restore();
-      finishFrame(t);
+      if (!flat) finishFrame(t);
       for (const effect of effects) effect(g, t);
       if (drawCaptions) drawCaptions(g, t);
       if (ripple) ripple(t);
