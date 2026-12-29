@@ -9,6 +9,7 @@
     "node": ">=22"
   },
   "scripts": {
+    "setup": "node setup.mjs",
     "check": "node check.mjs",
     "examples": "node serve.mjs --open",
     "serve": "node serve.mjs",

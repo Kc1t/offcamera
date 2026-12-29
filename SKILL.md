@@ -1,6 +1,6 @@
 ---
 name: offcamera
-description: Turn a topic into a faceless narrated video with Fish Audio S3 Pro, scenes synced to each spoken word, and one of five styles - explainer, investigation board, cartoon with characters, satellite map or iceberg. Use when the person asks for a narrated video, short, reel or explainer without recording, in English, Portuguese or another language, or wants to edit a project made with offcamera.
+description: Turn a topic into a faceless narrated video with Fish Audio S3 Pro, scenes synced to each spoken word, and one of five styles - explainer, investigation board, cartoon with characters, satellite map or iceberg. Use when the person asks for a narrated video, short, reel or explainer without recording, in English, Portuguese or another language, wants to edit a project made with offcamera, or asks for offcamera setup.
 ---
 
 # offcamera
@@ -8,6 +8,10 @@ description: Turn a topic into a faceless narrated video with Fish Audio S3 Pro,
 This folder is the base for any coding AI. The Fish voice drives the edit: emotion, several voices in one call and the time of every word. Nothing here depends on private commands of one AI vendor. Each production lives in its own folder, never on top of the examples. Installation and commands are in [README.md](README.md).
 
 **Language.** Write the script, the on-screen text and your replies in the language of the request, unless the person asks for another. Create the project with `--lang en` or `--lang pt`. For another language, use `--lang en`, change `lang` in `index.html` and `locale` in `film.js`, and pick a voice in that language by its Fish ID.
+
+## Setup
+
+If the person asks only for `setup`, or the Fish key is missing or rejected, run `npm run setup` in this folder. It installs what is missing, creates `.env` and opens it in VS Code. Ask the person to paste the key after `FISH_API_KEY=`, save and tell you. Then run `npm run check` and explain the result in plain words. Never read `.env` and never ask for the key in the chat.
 
 ## Short requests
 

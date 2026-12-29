@@ -1,5 +1,6 @@
 import { existsSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
+import { testKey } from './setup.mjs';
 import { localKey } from './voice/narrate.mjs';
 
 const MIN_NODE = 22;
@@ -20,15 +21,11 @@ try {
 item(Boolean(browser && existsSync(browser)), 'Browser that draws the frames', 'Run: npx playwright install chromium');
 
 const key = process.env.FISH_API_KEY || localKey();
-if (!key) item(false, 'Fish Audio key', 'Rename .env.example to .env and paste your key from https://fish.audio/app/developers/api-keys');
+if (!key) item(false, 'Fish Audio key', 'Run: npm run setup');
 else {
-  try {
-    const r = await fetch('https://api.fish.audio/model?self=true&page_size=1', { headers: { Authorization: 'Bearer ' + key }, signal: AbortSignal.timeout(10_000) });
-    item(r.ok, 'Fish Audio key', r.status === 401 || r.status === 403
-      ? 'Fish rejected the key. Create another one and paste it into .env' : 'Fish answered HTTP ' + r.status + '. Try again in a moment');
-  } catch {
-    item(false, 'Fish Audio key', 'Could not reach Fish. Check your connection');
-  }
+  const { ok, rejected, status } = await testKey(key);
+  item(ok, 'Fish Audio key', rejected ? 'Fish rejected the key. Create another one and run: npm run setup'
+    : status ? 'Fish answered HTTP ' + status + '. Try again in a moment' : 'Could not reach Fish. Check your connection');
 }
 item(spawnSync(process.env.FFMPEG || 'ffmpeg', ['-version'], { windowsHide: true, stdio: 'ignore' }).status === 0,
   'FFmpeg', 'Needed for MP4 export and the investigation boards: https://ffmpeg.org/download.html', false);

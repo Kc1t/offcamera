@@ -36,14 +36,14 @@ Você precisa do [Node.js 22 ou mais novo](https://nodejs.org) e do [Git](https:
 Cole isto no Claude Code:
 
 ```text
-Instala a skill de https://github.com/Kc1t/offcamera na minha pasta de skills do Claude Code, com o nome "offcamera". Roda o npm install dentro dela e copia o .env.example para .env. Me diz onde ficou o arquivo .env para eu colar a minha chave. Nunca me peça a chave no chat.
+Instala a skill de https://github.com/Kc1t/offcamera na minha pasta de skills do Claude Code, com o nome "offcamera". Depois roda npm run setup dentro dela: ele abre o arquivo .env no VS Code para eu mesmo colar a minha chave. Nunca me peça a chave no chat.
 ```
 
 Depois:
 
 1. Crie uma chave em [fish.audio/app/developers/api-keys](https://fish.audio/app/developers/api-keys), do tipo **Scoped**, com a permissão **Standard Inference**.
-2. Cole no arquivo `.env`, depois de `FISH_API_KEY=`.
-3. Peça para a IA rodar `npm run check` na pasta da skill.
+2. Cole no arquivo que abriu, depois de `FISH_API_KEY=`, e salve.
+3. Avise a IA que salvou. Ela confere se está tudo funcionando.
 4. Feche e abra o Claude Code.
 
 ### Na mão
@@ -53,9 +53,7 @@ Mac e Linux:
 ```sh
 git clone https://github.com/Kc1t/offcamera.git ~/.claude/skills/offcamera
 cd ~/.claude/skills/offcamera
-npm install
-cp .env.example .env
-npm run check
+npm run setup
 ```
 
 Windows (PowerShell):
@@ -63,12 +61,10 @@ Windows (PowerShell):
 ```powershell
 git clone https://github.com/Kc1t/offcamera.git "$HOME\.claude\skills\offcamera"
 cd "$HOME\.claude\skills\offcamera"
-npm install
-copy .env.example .env
-npm run check
+npm run setup
 ```
 
-O `npm run check` diz o que falta e qual comando resolve. Se você não tem Chrome nem Edge, rode também `npx playwright install chromium`.
+O `npm run setup` instala as dependências, abre o `.env` no VS Code (ou no seu editor de texto) e espera. Cole a chave, salve, e ele testa tudo. Depois, o `npm run check` diz o que falta e qual comando resolve. Se você não tem Chrome nem Edge, rode também `npx playwright install chromium`.
 
 ### Outras IAs
 
@@ -116,7 +112,7 @@ O áudio do plano grátis do site é só para uso não comercial. Confira as [co
 | --- | --- |
 | Qualquer erro na instalação | `npm run check` |
 | `/offcamera` não aparece | Feche e abra o Claude Code. A pasta tem que ser `.claude/skills/offcamera`. |
-| HTTP 401 ao narrar | Chave errada: crie outra e cole no `.env`. |
+| HTTP 401 ao narrar | Chave errada: crie outra e rode `npm run setup`, ou peça `/offcamera setup`. |
 | HTTP 402 ao narrar | Sem saldo de API na Fish. |
 | A voz lê um nome errado | Escreva como se fala, só no `script.txt`. Exemplo: "Clód" para Claude. |
 

@@ -36,14 +36,14 @@ You need [Node.js 22 or newer](https://nodejs.org) and [Git](https://git-scm.com
 Paste this into Claude Code:
 
 ```text
-Install the skill at https://github.com/Kc1t/offcamera in my Claude Code skills folder, as "offcamera". Run npm install inside it and copy .env.example to .env. Tell me where the .env file is so I can paste my key myself. Never ask me for the key in the chat.
+Install the skill at https://github.com/Kc1t/offcamera in my Claude Code skills folder, as "offcamera". Then run npm run setup inside it: it opens the .env file in VS Code so I can paste my key myself. Never ask me for the key in the chat.
 ```
 
 Then:
 
 1. Create a key at [fish.audio/app/developers/api-keys](https://fish.audio/app/developers/api-keys), type **Scoped**, permission **Standard Inference**.
-2. Paste it into the `.env` file, after `FISH_API_KEY=`.
-3. Ask your AI to run `npm run check` in the skill folder.
+2. Paste it into the file that opened, after `FISH_API_KEY=`, and save.
+3. Tell your AI you saved it. It checks if everything works.
 4. Close and reopen Claude Code.
 
 ### By hand
@@ -53,9 +53,7 @@ macOS and Linux:
 ```sh
 git clone https://github.com/Kc1t/offcamera.git ~/.claude/skills/offcamera
 cd ~/.claude/skills/offcamera
-npm install
-cp .env.example .env
-npm run check
+npm run setup
 ```
 
 Windows (PowerShell):
@@ -63,12 +61,10 @@ Windows (PowerShell):
 ```powershell
 git clone https://github.com/Kc1t/offcamera.git "$HOME\.claude\skills\offcamera"
 cd "$HOME\.claude\skills\offcamera"
-npm install
-copy .env.example .env
-npm run check
+npm run setup
 ```
 
-`npm run check` says what is missing and which command fixes it. If you have no Chrome or Edge, run `npx playwright install chromium` too.
+`npm run setup` installs the dependencies, opens `.env` in VS Code (or your text editor) and waits. Paste the key, save, and it tests everything. Later, `npm run check` says what is missing and which command fixes it. If you have no Chrome or Edge, run `npx playwright install chromium` too.
 
 ### Other AIs
 
@@ -116,7 +112,7 @@ Audio from the free plan on the Fish site is for non-commercial use only. Check 
 | --- | --- |
 | Any installation error | `npm run check` |
 | `/offcamera` does not show up | Close and reopen Claude Code. The folder must be `.claude/skills/offcamera`. |
-| HTTP 401 when narrating | Wrong key: create another one and paste it into `.env`. |
+| HTTP 401 when narrating | Wrong key: create another one and run `npm run setup`, or ask for `/offcamera setup`. |
 | HTTP 402 when narrating | No API credit left at Fish. |
 | The voice misreads a name | Spell it the way it sounds, only in `script.txt`. |
 
