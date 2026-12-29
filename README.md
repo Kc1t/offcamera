@@ -113,7 +113,7 @@ Audio from the free plan on the Fish site is for non-commercial use only. Check 
 | Any installation error | `npm run check` |
 | `/offcamera` does not show up | Close and reopen Claude Code. The folder must be `.claude/skills/offcamera`. |
 | HTTP 401 when narrating | Wrong key: create another one and run `npm run setup`, or ask for `/offcamera setup`. |
-| HTTP 402 when narrating | No API credit left at Fish. |
+| HTTP 402 when narrating | No API credit at Fish. It is separate from the credits on the site. New accounts may get some on [Get Started](https://fish.audio/app/developers/get-started/); otherwise add it on [Billing](https://fish.audio/app/developers/billing/). |
 | The voice misreads a name | Spell it the way it sounds, only in `script.txt`. |
 
 ## Doing it by hand

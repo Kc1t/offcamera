@@ -87,6 +87,7 @@ async function main() {
     console.log('\n' + (before ? 'Fish rejected the key in .env.' : 'The .env file is ready.') + (opened ? ' It is open in ' + opened + '.' : ' Open it in any text editor.'));
     console.log('  1. Create a key at ' + KEYS_PAGE + ' (type Scoped, permission Standard Inference)');
     console.log('  2. Paste it right after FISH_API_KEY= and save');
+    console.log('  Fish API credit is separate from the site credits. New accounts may get some at https://fish.audio/app/developers/get-started/');
     console.log('  File: ' + file);
     if (!process.stdin.isTTY) {
       console.log('\nAfter saving, run: npm run check');

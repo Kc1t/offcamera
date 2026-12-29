@@ -113,7 +113,7 @@ O áudio do plano grátis do site é só para uso não comercial. Confira as [co
 | Qualquer erro na instalação | `npm run check` |
 | `/offcamera` não aparece | Feche e abra o Claude Code. A pasta tem que ser `.claude/skills/offcamera`. |
 | HTTP 401 ao narrar | Chave errada: crie outra e rode `npm run setup`, ou peça `/offcamera setup`. |
-| HTTP 402 ao narrar | Sem saldo de API na Fish. |
+| HTTP 402 ao narrar | Falta saldo de API na Fish. Ele é separado dos créditos do site. Conta nova pode ganhar um pouco em [Get Started](https://fish.audio/app/developers/get-started/); se não, coloque em [Billing](https://fish.audio/app/developers/billing/). |
 | A voz lê um nome errado | Escreva como se fala, só no `script.txt`. Exemplo: "Clód" para Claude. |
 
 ## Fazendo na mão
