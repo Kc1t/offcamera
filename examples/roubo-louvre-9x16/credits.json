@@ -1,0 +1,38 @@
+{
+  "assets/galeria.jpg": {
+    "credit": "Wilfredo Rodríguez (Wilfredor) / CC0",
+    "title": "Galerie d'Apollon (Louvre)",
+    "page": "https://commons.wikimedia.org/wiki/File:Galerie_d%27Apollon_(Louvre).jpg",
+    "origin": "Wikimedia Commons"
+  },
+  "assets/vitrine.jpg": {
+    "credit": "Orgio89 / CC0",
+    "title": "Joyaux de la Couronne - Galerie d'Apollon - Louvre 2",
+    "page": "https://commons.wikimedia.org/wiki/File:Joyaux_de_la_Couronne_-_Galerie_d%27Apollon_-_Louvre_2.jpg",
+    "origin": "Wikimedia Commons"
+  },
+  "assets/sena.jpg": {
+    "credit": "Jebulon / CC0",
+    "title": "Guichets Louvre bateau",
+    "page": "https://commons.wikimedia.org/wiki/File:Guichets_Louvre_bateau.jpg",
+    "origin": "Wikimedia Commons"
+  },
+  "assets/elevador.jpg": {
+    "credit": "Johann H. Addicks - addicks@gmx.net / CC BY-SA 3.0",
+    "title": "Umzugslift",
+    "page": "https://commons.wikimedia.org/wiki/File:Umzugslift.jpg",
+    "origin": "Wikimedia Commons"
+  },
+  "assets/coroa.jpg": {
+    "credit": "Wouter Engler / CC BY-SA 4.0",
+    "title": "1-Crown of Empress EugénieDSC 0247blacken",
+    "page": "https://commons.wikimedia.org/wiki/File:1-Crown_of_Empress_Eug%C3%A9nieDSC_0247blacken.jpg",
+    "origin": "Wikimedia Commons"
+  },
+  "assets/camera.jpg": {
+    "credit": "MichalPL / CC BY-SA 4.0",
+    "title": "CCTV camera in Poland (1)",
+    "page": "https://commons.wikimedia.org/wiki/File:CCTV_camera_in_Poland_(1).jpg",
+    "origin": "Wikimedia Commons"
+  }
+}

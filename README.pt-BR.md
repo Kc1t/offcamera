@@ -186,7 +186,7 @@ Seus vídeos ficam em `projects/`, fora do Git.
 | `SKILL.md` | O passo a passo que a IA segue |
 | `formats/` | Os motores, os modelos e os guias |
 | `voice/` | A narração e os auxiliares |
-| `examples/` | Onze vídeos que tocam no navegador: nove em português e dois em inglês |
+| `examples/` | Catorze vídeos que tocam no navegador: doze em português e dois em inglês |
 | `forks/` | Ferramentas opcionais, clonadas só se você escolher |
 
 O código e os guias estão em inglês.

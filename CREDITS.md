@@ -63,7 +63,20 @@ The poster also reproduces works by Degas, in the public domain.
 - `tonga.jpg`, `tonga2.jpg`, `iceberg.jpg`, `iceberg2.jpg`, `xz.jpg`, `capital2.jpg`: frame strips of videos made with this skill. Tonga uses the NASA Blue Marble and, in one passage, the Himawari-8 photo by JMA / NASA SPoRT, CC BY 4.0: https://commons.wikimedia.org/wiki/File:Tonga_Volcano_Eruption_2022-01-15_0450Z.jpg. The others follow the credits of the xz, Capital One and iceberg examples.
 - Logos of Claude Code, Codex, Antigravity, YouTube, TikTok and Instagram: brands of their companies, used only to identify the service mentioned. They are not under the MIT license.
 
-### wannacry-16x9, nothing-recorded-16x9, iceberg, yawn-16x9 and two-voices-16x9
+### roubo-louvre-9x16
+
+| File | Credit | Page |
+| --- | --- | --- |
+| `vitrine.jpg` | Orgio89 / CC0 | [Joyaux de la Couronne - Galerie d'Apollon - Louvre 2](https://commons.wikimedia.org/wiki/File:Joyaux_de_la_Couronne_-_Galerie_d%27Apollon_-_Louvre_2.jpg) |
+| `sena.jpg` | Jebulon / CC0 | [Guichets Louvre bateau](https://commons.wikimedia.org/wiki/File:Guichets_Louvre_bateau.jpg) |
+| `elevador.jpg` | Johann H. Addicks / CC BY-SA 3.0 | [Umzugslift](https://commons.wikimedia.org/wiki/File:Umzugslift.jpg) |
+| `galeria.jpg` | Wilfredo Rodríguez (Wilfredor) / CC0 | [Galerie d'Apollon (Louvre)](https://commons.wikimedia.org/wiki/File:Galerie_d%27Apollon_(Louvre).jpg) |
+| `coroa.jpg` | Wouter Engler / CC BY-SA 4.0 | [1-Crown of Empress EugénieDSC 0247blacken](https://commons.wikimedia.org/wiki/File:1-Crown_of_Empress_Eug%C3%A9nieDSC_0247blacken.jpg) |
+| `camera.jpg` | MichalPL / CC BY-SA 4.0 | [CCTV camera in Poland (1)](https://commons.wikimedia.org/wiki/File:CCTV_camera_in_Poland_(1).jpg) |
+
+The lift truck and the security camera are illustrative and are marked as such on screen. The people charged are suspects awaiting trial; sources are in `sources.md`.
+
+### wannacry-16x9, nothing-recorded-16x9, iceberg, yawn-16x9, two-voices-16x9, luz-do-sol-16x9 and orquestracao-agentes-16x9
 
 Own drawings in SVG and canvas. The WannaCry map uses the same `countries.js`, with the caveat above.
 
