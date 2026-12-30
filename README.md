@@ -186,7 +186,7 @@ Your videos live in `projects/`, outside Git.
 | `SKILL.md` | The workflow the AI follows |
 | `formats/` | The engines, templates and guides ([explainer](formats/explainer/guide.md), [cartoon](formats/cartoon/guide.md), [board, map and iceberg](formats/mural/guide.md)) |
 | `voice/` | Narration and its helpers ([guide](voice/guide.md)) |
-| `examples/` | Eleven videos that play in the browser: two in English and nine in Portuguese |
+| `examples/` | Fourteen videos that play in the browser: two in English and twelve in Portuguese |
 | `forks/` | Optional tools, cloned only if you choose them |
 
 ## License

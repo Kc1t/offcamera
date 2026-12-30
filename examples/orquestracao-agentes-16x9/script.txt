@@ -1,0 +1,11 @@
+<|speaker:0|>[firme, impactante] Num teste da Anthropic, um time de agentes de IA foi <emphasis>90%</emphasis> melhor que um agente sozinho.
+<|speaker:0|>[curioso, baixando a voz] O truque? [pause] Orquestração.
+<|speaker:0|>[explicando, calmo] Você manda um prompt para o agente principal, o orquestrador.
+<|speaker:0|>[animado] Ele monta um plano e quebra a pesquisa em partes.
+<|speaker:0|>[empolgado, acelerando] Aí cria 3 subagentes, que buscam na web <fast>ao mesmo tempo</fast>.
+<|speaker:0|>[explicando] Cada um tem a sua própria janela de contexto, sem lotar a memória do chefe.
+<|speaker:0|>[sério] No fim, eles devolvem só o resumo, e o orquestrador junta tudo numa resposta.
+<|speaker:0|>[sussurrando] Mas tem um porém.
+<|speaker:0|>[preocupado] Esse time gasta umas <stress>15 vezes</stress> mais tokens que um chat comum.
+<|speaker:0|>[pensativo] Então só vale a pena em tarefas grandes, que dá para dividir.
+<|speaker:0|>[rindo] Pra perguntar que horas são, [pause] um agente só já resolve.
