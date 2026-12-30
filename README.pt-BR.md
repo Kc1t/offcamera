@@ -44,7 +44,7 @@ I'm not a programmer: use simple words, one step at a time. Never ask for my key
 
 Quando ela perguntar do arquivo `.env`:
 
-1. Ainda não tem conta na Fish Audio? [Crie por aqui](https://fish.audio/auth/signup/).
+1. Ainda não tem conta na Fish Audio? [Crie por aqui](https://fish.audio/?fpr=wl1ol9) (link de afiliado).
 2. Crie uma chave em [fish.audio/app/developers/api-keys](https://fish.audio/app/developers/api-keys), do tipo **Scoped**, com a permissão **Standard Inference**.
 3. Diga que sim, cole a chave no arquivo que abriu, depois de `FISH_API_KEY=`, e salve.
 4. Avise a IA que salvou. Ela confere se está tudo funcionando.

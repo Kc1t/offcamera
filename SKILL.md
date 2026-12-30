@@ -25,7 +25,7 @@ Follow this when the person asks for `setup`, when you are installing the skill 
 5. **Key.** Send this message, in the person's language, with the full links:
 
    > Everything is installed. Only the voice key is missing.
-   > 1. No Fish Audio account yet? Create one here: https://fish.audio/auth/signup/
+   > 1. No Fish Audio account yet? Create one here: https://fish.audio/?fpr=wl1ol9 (affiliate link of the skill's author)
    > 2. With the account ready, open this link and create the key: https://fish.audio/app/developers/api-keys/ (type Scoped, permission Standard Inference). Copy it and do not send it here.
    > 3. Can I open the `.env` file for you to paste the key?
 

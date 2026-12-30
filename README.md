@@ -44,7 +44,7 @@ Eu não sou programador: use palavras simples e explique um passo por vez. Nunca
 
 When it asks about the `.env` file:
 
-1. No Fish Audio account yet? [Create one here](https://fish.audio/auth/signup/).
+1. No Fish Audio account yet? [Create one here](https://fish.audio/?fpr=wl1ol9) (affiliate link).
 2. Create a key at [fish.audio/app/developers/api-keys](https://fish.audio/app/developers/api-keys), type **Scoped**, permission **Standard Inference**.
 3. Say yes, paste the key into the file that opened, after `FISH_API_KEY=`, and save.
 4. Tell your AI you saved it. It checks if everything works.
