@@ -40,8 +40,9 @@ writeFileSync(join(dir, 'script.txt'), '');
 writeFileSync(join(dir, 'sources.md'), '# Sources\n\n| Claim | Source | Checked on |\n| --- | --- | --- |\n');
 const p = 'projects/' + name, voice = isBoard ? language.detective : language.narrator;
 console.log('Project created in ' + p + '\n\nOrder:\n1. Write ' + p + '/script.txt and ' + p + '/sources.md'
-  + '\n2. node voice/narrate.mjs ' + p + '/script.txt --voices ' + voice + ' --speed 1.15 --out ' + p + '/voiceover.mp3 --dry-run'
-  + '\n   Show the script, voice, length and cost. Drop --dry-run only after the ok.\n3. '
-  + (film === 'film.js' ? 'After narrating: node voice/envelope.mjs ' + p + '/voiceover.mp3 && node voice/directions.cjs ' + p + '\n   Photos: ' : '')
-  + 'node photos.mjs search "search term" --project ' + p
-  + '\n4. Build ' + p + '/' + film + '\n5. node stills.mjs ' + p + '/index.html');
+  + '\n2. node voice/mcp.mjs plan ' + p + '/script.txt --voices ' + voice + ' --speed 1.15'
+  + '\n   Show the script, voice, length and price. After the ok, narrate as in step 4 of SKILL.md.\n3. '
+  + (film === 'film.js' ? 'After narrating: node voice/envelope.mjs ' + p + '/voiceover.mp3 && node voice/directions.cjs ' + p + '\n   ' : '')
+  + (template.startsWith('formats/cartoon') ? 'No photos: this format draws everything. Read formats/cartoon/guide.md' : 'Photos: node photos.mjs search "search term" --project ' + p)
+  + '\n4. Build ' + p + '/' + film + '\n5. node stills.mjs ' + p + '/index.html'
+  + '\n6. Preview: node serve.mjs ' + p + ' --open. Export the MP4 only after the approval.');

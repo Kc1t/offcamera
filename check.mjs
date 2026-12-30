@@ -21,17 +21,17 @@ try {
 item(Boolean(browser && existsSync(browser)), 'Browser that draws the frames', 'Run: npx playwright install chromium');
 
 const key = process.env.FISH_API_KEY || localKey();
-if (!key) item(false, 'Fish Audio key', 'Run: npm run setup');
+if (!key) item(false, 'Fish Audio key', 'Only needed without the Fish connection (MCP). To use a key: npm run setup', false);
 else {
   const { ok, rejected, status } = await testKey(key);
-  item(ok, 'Fish Audio key', rejected ? 'Fish rejected the key. Create another one and run: npm run setup'
-    : status ? 'Fish answered HTTP ' + status + '. Try again in a moment' : 'Could not reach Fish. Check your connection');
+  item(ok, 'Fish Audio key', rejected ? 'Fish rejected the key. With the Fish connection (MCP) you do not need it. For another key: npm run setup'
+    : status ? 'Fish answered HTTP ' + status + '. Try again in a moment' : 'Could not reach Fish. Check your connection', false);
 }
 item(spawnSync(process.env.FFMPEG || 'ffmpeg', ['-version'], { windowsHide: true, stdio: 'ignore' }).status === 0,
-  'FFmpeg', 'Needed for MP4 export and the investigation boards: https://ffmpeg.org/download.html', false);
+  'FFmpeg', 'Joins the narration, cuts the silences and exports the MP4: https://ffmpeg.org/download.html');
 
 for (const { ok, name, help, required } of items)
   console.log((ok ? '[ok]       ' : required ? '[missing]  ' : '[optional] ') + name + (ok ? '' : '\n         ' + help));
 const missing = items.filter(i => !i.ok && i.required).length;
-console.log(missing ? '\nStill to fix: ' + missing + '. Then run again: npm run check' : '\nAll set. Ask your AI for a video.');
+console.log(missing ? '\nStill to fix: ' + missing + '. Then run again: npm run check' : '\nAll set on this computer. Ask your AI for a video.');
 process.exitCode = missing ? 1 : 0;

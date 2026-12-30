@@ -1,6 +1,6 @@
 # Voice and sync
 
-The only narrator is `voice/narrate.mjs`. Run commands from the root of the skill. Node.js 22 or newer is enough for Fish; the Python helpers are optional.
+There are two ways to narrate, and both write the same files. `voice/mcp.mjs` prepares the calls to the Fish connection and joins the results; the steps are in [SKILL.md](../SKILL.md). `voice/narrate.mjs` calls the API with a key. Run commands from the root of the skill. Node.js 22 or newer is enough for Fish; the Python helpers are optional.
 
 ```sh
 node voice/narrate.mjs projects/name/script.txt --voices id0,id1 --speed 1.1 --out projects/name/voiceover.mp3 --dry-run
@@ -14,7 +14,7 @@ The saved contract is a JSON list of `{w, p, i, f, speaker}`: the word, repeated
 
 ## Trim silence without transcribing again
 
-Needs Python 3.10+, NumPy and FFmpeg. Install the helpers with `python -m pip install -r voice/requirements.txt`. Write to another folder to keep the source:
+Both narrators already cut silences over 0.3 s, except where the script has `[pause]`. Use this only for audio from somewhere else, or with other limits. Needs Python 3.10+, NumPy and FFmpeg. Install the helpers with `python -m pip install -r voice/requirements.txt`. Write to another folder to keep the source:
 
 ```sh
 python voice/trim-silence.py projects/name/voiceover.mp3 --words projects/name/words.json --out projects/name/trimmed/voiceover.mp3

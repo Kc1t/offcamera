@@ -11,30 +11,38 @@ This folder is the base for any coding AI. The Fish voice drives the edit: emoti
 
 ## Setup
 
-Follow this when the person asks for `setup`, when you are installing the skill for the first time, or when the Fish key is missing or rejected. Talk in plain words, one step at a time, and skip what is already done.
+Follow this when the person asks for `setup`, when you are installing the skill for the first time, or when Fish Audio is not connected. Talk in plain words, one step at a time, and skip what is already done.
 
 1. **Skills folder.** The skill lives in a folder named `offcamera` inside the skills folder of the AI you are: Claude Code `~/.claude/skills`, Codex and Gemini CLI `~/.agents/skills`, Antigravity `~/.gemini/config/skills`. For another AI, check its documentation. Never overwrite an `offcamera` folder that is already there: it may hold a key and videos.
 2. **Git is optional.** Without it, download `https://github.com/Kc1t/offcamera/archive/refs/heads/main.zip`, unzip it and rename `offcamera-main` to `offcamera`.
-3. **Programs.** Node.js 22 or newer is required. FFmpeg is needed for the investigation boards and MP4. Say what you will install and wait for the ok before each one.
+3. **Programs.** Node.js 22 or newer is required. FFmpeg joins the narration, cuts the silences and exports the MP4. Say what you will install and wait for the ok before each one.
    - Windows: `winget install --id OpenJS.NodeJS.LTS -e` and `winget install --id Gyan.FFmpeg -e`.
    - macOS: `brew install node ffmpeg`. Without Homebrew, send the person to https://nodejs.org and https://ffmpeg.org/download.html.
    - Linux: the package manager of the system. Check that the Node version is 22 or newer.
    - A terminal that was already open does not see a new program. In PowerShell, reload it with `$env:Path = [Environment]::GetEnvironmentVariable('Path','Machine') + ';' + [Environment]::GetEnvironmentVariable('Path','User')`. If it still is not found, ask the person to close and reopen the AI.
    - If PowerShell blocks `npm` because scripts are disabled, use `npm.cmd` with the same arguments. Do not change the execution policy.
-4. **Dependencies.** Run `npm install` in this folder, then `npm run check`. Only the key should be missing. If the browser is missing too, run `npx playwright install chromium`.
-5. **Key.** Send this message, in the person's language, with the full links:
+4. **Dependencies.** Run `npm install` in this folder, then `npm run check`. Everything should be ok; the Fish key is optional. If the browser is missing, run `npx playwright install chromium`.
+5. **Fish Audio.** The voice comes from the Fish connection (MCP): the person only signs in, without a key. If you already have the Fish `text_to_speech` tool, go to step 6. First add the server:
+   - Claude Code: `claude mcp add --scope user --transport http fish-audio https://api.fish.audio/mcp`. Then ask the person to close and reopen Claude Code and type `/offcamera setup`: the skill and the connection only show up in a new session.
+   - Codex: `codex mcp add fish-audio --url https://api.fish.audio/mcp`. It opens the sign-in page, so send the message below before running it. Then ask the person to open a new session.
+   - Antigravity: `agy mcp add --type http fish-audio https://api.fish.audio/mcp`. Then the person reopens it, types `/mcp`, picks `fish-audio`, chooses **Authenticate** and pastes the code from the browser there.
+   - Another AI: follow https://docs.fish.audio/overview/mcp.
 
-   > Everything is installed. Only the voice key is missing.
+   When it is time to sign in, send this message, in the person's language, with the full link:
+
+   > Everything is installed. Only the voice is missing.
    > 1. No Fish Audio account yet? Create one here: https://fish.audio/?fpr=wl1ol9 (affiliate link of the skill's author)
-   > 2. With the account ready, open this link and create the key: https://fish.audio/app/developers/api-keys/ (type Scoped, permission Standard Inference). Copy it and do not send it here.
-   > 3. Can I open the `.env` file for you to paste the key?
+   > 2. With the account ready, I open the Fish sign-in page in your browser. You sign in and press **Allow**. Fish may ask for a 6-digit code it sends to your email.
+   > 3. Can I open it?
 
-   After the yes, run `npm run setup`: it creates `.env` and opens it in VS Code or in the text editor of the system. Ask the person to paste the key after `FISH_API_KEY=`, save and tell you. Never read `.env` and never ask for the key in the chat.
-6. **Test.** Run `npm run check` and explain the result in plain words. If this was a new installation, ask the person to close and reopen the AI, and give one example request to try.
+   In Claude Code, after the yes, call the `authenticate` tool of the `fish-audio` server. If it returns a link, send it to the person. Without that tool, the person types `/mcp`, picks `fish-audio` and chooses **Authenticate**. Do not run `claude mcp login` yourself: it only works in a terminal the person types in.
+   Never ask for a password or a code in the chat, and never type them for the person.
+   **Plan B, a key.** If the AI has no MCP, or the person prefers it: create a key at https://fish.audio/app/developers/api-keys/ (type Scoped, permission Standard Inference), then run `npm run setup`, which opens `.env` for the person to paste it. A key only spends API credit. Never read `.env` and never ask for the key in the chat.
+6. **Test.** Run `npm run check` and call `get_credit_balance` of Fish, which is free. Tell the person, in plain words, that it is connected and how much credit there is, and give one example request to try.
 
 ## Short requests
 
-If the person gives only a topic, do not ask questions: use the defaults and say which ones you chose. Defaults: 40 seconds, format from the table below, voice `narrator` (`detective` for cases and suspense), speed 1.15. In Portuguese: `narrador` and `detetive`. Stop only once, before generating the narration: show the script, the voice, the length and the cost from `--dry-run`, and wait for the ok. If something in the installation fails, run `npm run check` and explain the fix in plain words.
+If the person gives only a topic, do not ask questions: use the defaults and say which ones you chose. Defaults: 40 seconds, format from the table below, voice `narrator` (`detective` for cases and suspense), speed 1.15. In Portuguese: `narrador` and `detetive`. Stop only twice: before generating the narration, to show the script, the voice, the length and the price from the plan, and at the preview, before exporting. If something in the installation fails, run `npm run check` and explain the fix in plain words.
 
 ## 1. Pick the format and create the project
 
@@ -77,15 +85,29 @@ No emoji and no dashes as punctuation. One line of speech per line in `script.tx
 
 ## 4. Narrate with Fish
 
-Voices are in [voice/voices.json](voice/voices.json), by name. English: `narrator`, `second`, `detective`, `calm`, `woman`. Portuguese: `narrador`, `segunda`, `detetive`, `calmo`, `mulher`. An ID from the Fish library works too. Start with the simulation:
+Voices are in [voice/voices.json](voice/voices.json), by name. English: `narrator`, `second`, `detective`, `calm`, `woman`. Portuguese: `narrador`, `segunda`, `detetive`, `calmo`, `mulher`. Any voice from the Fish library works too: pass its ID, the last part of a link such as `https://fish.audio/m/ID/`, or find one with `search_voices`. Do not suggest clones of real people or characters.
 
-```sh
-node voice/narrate.mjs projects/name/script.txt --voices detective --speed 1.15 --out projects/name/voiceover.mp3 --dry-run
-```
+**With the Fish connection.** Use it whenever you have the Fish `text_to_speech` tool.
 
-`--dry-run` shows cost and estimated length without spending. Adjust the text until it is close to the requested length. After the ok, repeat without `--dry-run`, once. The real length varies by up to 20%: if it differs, adjust the scenes, do not generate again. The key comes from `FISH_API_KEY` or the `.env` in the root: never print, open or copy it. Speed goes from 0.5 to 2; 1.1 to 1.25 holds attention better in short videos.
+1. Call `get_credit_balance`, which is free. `tts_max_text_bytes_per_call` is the limit of each call. The plan credits pay first; if they do not cover a call, API credit pays all of it. If neither covers it, say so before going on. A speed other than 1 needs a paid plan or API credit: without them, leave `--speed` out.
+2. Plan. It splits the script inside the limit and shows the length and the price, without spending:
 
-You get `voiceover.mp3`, `words.json` and `words.js`, with the time of every word. Board, map and iceberg also need `node voice/envelope.mjs projects/name/voiceover.mp3` (requires FFmpeg) and `node voice/directions.cjs projects/name`. If you cannot listen to audio, say so and ask the person to check proper names. Trimming pauses and other cases: [voice guide](voice/guide.md).
+   ```sh
+   node voice/mcp.mjs plan projects/name/script.txt --voices detective --speed 1.15 --limit 500
+   ```
+
+   Adjust the text until it is close to the requested length. Show the script, the voice, the length and the price, and wait for the ok.
+3. After the ok, call `text_to_speech` once for each item, with the fields exactly as printed. Never repeat a call: it charges again. If it answers `running`, wait and use `get_speech` with the `task_id`. If `next_segment_offset` is not null, get the other pages with `get_speech` too.
+4. Save each result in the project as `part-1.json`, `part-2.json` and so on, with its `audio_url` and every segment, in order. To write less, a segment can be `["Word", 0.08, 0.32]`: text, start and end. `{"audio_url": "...", "segments": [["Word", 0.08, 0.32], ...]}`.
+5. Join them: `node voice/mcp.mjs save projects/name`.
+
+**With a key.** Without the connection, but with a key in `.env`: run `node voice/narrate.mjs projects/name/script.txt --voices detective --speed 1.15 --out projects/name/voiceover.mp3 --dry-run`, show the same information and, after the ok, repeat once without `--dry-run`. Never print, open or copy the key.
+
+With neither, go to step 5 of Setup.
+
+Both ways write `voiceover.mp3`, `words.json` and `words.js`, with the time of every word, and **shorten every silence over 0.3 s** to 0.18 s. For a pause that has to stay, write `[pause]` in the script at that point. `--keep-pauses` keeps them all. The real length varies by up to 20%: if it differs, adjust the scenes, do not generate again. To change only the voice, plan again with the other voice, narrate, and keep the scenes: they follow the words. Write the directions in brackets in the language of the script. Speed goes from 0.5 to 2; 1.1 to 1.25 holds attention better in short videos.
+
+Board, map and iceberg also need `node voice/envelope.mjs projects/name/voiceover.mp3` and `node voice/directions.cjs projects/name`, again after every new narration. If you cannot listen to audio, say so and ask the person to check proper names. Other cases: [voice guide](voice/guide.md).
 
 ## 5. Gather real images
 
@@ -112,6 +134,7 @@ Use `at('word', occurrence, offset)` to tie a scene to the voice; occurrences st
 - **The subject fills the screen.** The main card or photo takes more than half the height. Nothing small in the middle of emptiness.
 - Labels start with a capital letter. Important text at 44 px or more in 1080p, with high contrast.
 - **No** stamps, scratched film, pulsing glow, shaking, constant floating, gratuitous tilt, emoji or decorative dashes, unless the person asks.
+- The film ends within a second of the last word: no silent tail.
 - Every entrance ends at rest. Each frame depends only on time: no timers, accumulated physics or CSS transitions.
 
 For styles from other projects, read [forks/README.md](forks/README.md). Clone only when the person chooses that path.
@@ -123,7 +146,7 @@ node stills.mjs projects/name/index.html
 node stills.mjs projects/name/index.html 600 1980 4200
 ```
 
-Without times, it takes a frame near the end of each scene, with everything on screen. With times, in milliseconds, it shows that instant. **Open `sheet.jpg` and answer, scene by scene:**
+Without times, it takes a frame near the end of each scene, with everything on screen. With times, in milliseconds, it shows that instant and replaces `sheet.jpg`. **Open `sheet.jpg` and answer, scene by scene:**
 
 1. Can you tell the topic from the image alone, without reading?
 2. Is there a real photo, or did it turn into a drawing of shapes? In `cartoon`: do the characters act out the sentence, or just stand there?
@@ -133,12 +156,20 @@ Without times, it takes a frame near the end of each scene, with everything on s
 
 Fix what fails and take another sheet. Do at least one round of fixes: the first build is almost never the best. At the end, say what is still weak instead of praising it.
 
-For the person to watch with sound: `node serve.mjs projects/name --open`. Hand over that command, the folder and the sources.
+## 8. Preview first, MP4 only after approval
 
-## 8. MP4 only on request
+Never export before the person approves. The preview opens at once; the MP4 takes minutes. When the sheet is good, start this in the background and leave it running:
+
+```sh
+node serve.mjs projects/name --open
+```
+
+If the port is taken, add another number at the end, such as `8001`. It opens the video in the browser, with sound. Say so in one line, with the link it prints, and ask: "Do you want to change anything, or can I export the MP4?" For each change, edit the project and ask the person to reload the page. Do not take a full sheet again for a small change: check only the times that changed.
+
+After the approval:
 
 ```sh
 node render.mjs projects/name/index.html
 ```
 
-Requires FFmpeg. Exports with audio, in the film's ratio, and never overwrites an existing MP4. Audio from the free plan on the Fish site is for non-commercial use only. Read the [terms](https://fish.audio/plan/) before monetizing.
+Exports with audio, in the film's ratio, and never overwrites an existing MP4. Audio from the free plan on the Fish site is for non-commercial use only. Read the [terms](https://fish.audio/plan/) before monetizing.

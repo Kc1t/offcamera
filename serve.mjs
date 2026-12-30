@@ -15,7 +15,7 @@ if (route.startsWith('..') || !existsSync(join(root, route, 'index.html'))) thro
 if (!Number.isInteger(port) || port < 1 || port > 65535) throw new Error('Invalid port.');
 const http = createFileServer(root);
 http.on('error', error => {
-  console.error(error.code === 'EADDRINUSE' ? 'Port ' + port + ' is already in use. Try: npm run examples -- ' + (port + 1) : 'Error: ' + error.message);
+  console.error(error.code === 'EADDRINUSE' ? 'Port ' + port + ' is already in use. Add another one at the end of the command, such as ' + (port + 1) : 'Error: ' + error.message);
   process.exitCode = 1;
 });
 http.listen(port, '127.0.0.1', () => {

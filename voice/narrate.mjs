@@ -2,6 +2,7 @@ import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
+import { askedPauses, decode, encode, hasFfmpeg, tighten } from './pauses.mjs';
 
 const URL_TTS = 'https://api.fish.audio/v1/tts/stream/with-timestamp';
 const MODEL = 's3-pro';
@@ -11,7 +12,8 @@ const DEFAULT_VOICES = { en: 'narrator,second', pt: 'narrador,segunda' };
 const PORTUGUESE = /[ãõçáéíóúâêô]|\b(?:que|uma|com|dos|das|pra)\b/gi;
 const PRICE_PER_MILLION = 15;
 const MILLION = 1_000_000;
-const BYTES_PER_SECOND = 19;
+// Measured on finished narrations, with the silences cut and without counting directions.
+const SPOKEN_BYTES_PER_SECOND = 16;
 const MIN_SPEED = 0.5;
 const MAX_SPEED = 2;
 
@@ -42,12 +44,21 @@ export function defaultVoices(text) {
   return defaults.slice(0, total).join(',');
 }
 
-export function buildBody(text, voices, speed) {
+const spoken = text => text.replace(/<[^>]*>|\[[^\]]*\]/g, ' ').replace(/\s+/g, ' ').trim();
+
+export const estimateSeconds = (text, speed = 1) => Buffer.byteLength(spoken(text)) / SPOKEN_BYTES_PER_SECOND / speed;
+
+export function voicesFor(text, voices) {
   const ids = voices?.split(',').map(id => id.trim());
   if (!ids?.length || ids.some(id => !id)) throw new Error('Give every voice in --voices id0,id1.');
   for (const [, n] of text.matchAll(/<\|speaker:(\d+)\|>/g)) {
     if (!ids[Number(n)]) throw new Error('Missing voice for speaker ' + n + '.');
   }
+  return ids;
+}
+
+export function buildBody(text, voices, speed) {
+  const ids = voicesFor(text, voices);
   if (speed !== undefined && (!Number.isFinite(speed) || speed < MIN_SPEED || speed > MAX_SPEED))
     throw new Error('Speed must be between 0.5 and 2.');
   return { text, format: 'mp3', reference_id: ids.length === 1 ? ids[0] : ids,
@@ -117,22 +128,42 @@ export function parseEvents(sse) {
 
 const normalizeWord = s => s.toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
 
+// Fish may split one written word, such as "e-mail", into several segments.
 export function align(text, segments) {
   const words = text.replace(/<\|speaker:\d+\|>|\[[^\]]*\]/g, ' ')
     .replace(/<\/?[a-z][^>]*>/gi, '').split(/\s+/).filter(normalizeWord);
-  if (words.length !== segments.length ||
-      words.some((w, k) => normalizeWord(w) !== normalizeWord(segments[k].w))) {
-    console.warn('Warning: the alignment differs from the script. Check the words Fish returned.');
-    return segments;
+  const joined = [];
+  let k = 0;
+  for (const w of words) {
+    const first = k;
+    let heard = '';
+    while (k < segments.length && heard.length < normalizeWord(w).length) heard += normalizeWord(segments[k++].w);
+    if (heard !== normalizeWord(w)) break;
+    joined.push({ ...segments[first], w, f: segments[k - 1].f });
   }
-  return segments.map((s, k) => ({ ...s, w: words[k] }));
+  if (joined.length === words.length && k === segments.length) return joined;
+  console.warn('Warning: the alignment differs from the script near "' + (words[joined.length] ?? segments[k]?.w) + '". Check the words Fish returned.');
+  return segments;
+}
+
+export function saveWords(folder, words) {
+  const json = JSON.stringify(words, null, 2);
+  writeFileSync(join(folder, 'words.js'), 'window.WORDS=' + json + ';\nwindow.TURNS=' + JSON.stringify(turnsFromWords(words)) + ';\n');
+  writeFileSync(join(folder, 'words.json'), json + '\n');
+}
+
+export function finish(out, text, pcm, words, keepPauses) {
+  const result = keepPauses ? { pcm, words, removed: 0 } : tighten(pcm, words, askedPauses(text));
+  writeFileSync(out, encode(result.pcm));
+  saveWords(dirname(out), result.words);
+  console.log('Narration saved to ' + out + ': ' + words.length + ' words, ' + result.words.at(-1).f.toFixed(1) + ' s. Removed ' + result.removed.toFixed(1) + ' s of silence.');
 }
 
 async function narrate() {
   const { positionals, values } = parseArgs({ allowPositionals: true, options: {
     voices: { type: 'string' }, voice: { type: 'string' }, speed: { type: 'string' },
     model: { type: 'string', default: MODEL },
-    out: { type: 'string', default: 'voiceover.mp3' }, 'dry-run': { type: 'boolean' },
+    out: { type: 'string', default: 'voiceover.mp3' }, 'dry-run': { type: 'boolean' }, 'keep-pauses': { type: 'boolean' },
   } });
   if (positionals.length !== 1) throw new Error('Usage: node voice/narrate.mjs script.txt [--voices narrator,second] [--speed 1.1] [--dry-run]');
   if (values.voices && values.voice) throw new Error('Use either --voices or --voice, not both.');
@@ -149,8 +180,8 @@ async function narrate() {
   const bytes = Buffer.byteLength(text);
   const cost = (bytes * PRICE_PER_MILLION / MILLION).toFixed(6);
   console.log(bytes + ' UTF-8 bytes. Estimated cost: US$ ' + cost + ' (Fish list price for s3-pro).');
-  const seconds = bytes / BYTES_PER_SECOND / (body.prosody?.speed ?? 1);
-  console.log('Estimated length: ' + Math.round(seconds) + ' s (varies about 20% by voice), ' + text.replace(/<[^>]*>|\[[^\]]*\]/g, ' ').split(/\s+/).filter(Boolean).length + ' words.');
+  const seconds = estimateSeconds(text, body.prosody?.speed);
+  console.log('Estimated length: ' + Math.round(seconds) + ' s (varies about 20% by voice), ' + spoken(text).split(' ').length + ' words.');
   if (values['dry-run']) {
     console.log('POST ' + URL_TTS);
     console.log(JSON.stringify({ headers, body }, null, 2));
@@ -164,12 +195,11 @@ async function narrate() {
   if (!response.ok) throw new Error('Fish Audio answered HTTP ' + response.status + '.');
   const { audio, segments } = parseEvents(await response.text());
   const words = markTurns(text, unifyWords(align(text, segments)));
-  const json = JSON.stringify(words, null, 2);
   mkdirSync(dirname(out), { recursive: true });
+  if (hasFfmpeg()) return finish(out, text, decode(audio), words, values['keep-pauses']);
   writeFileSync(out, audio);
-  writeFileSync(join(dirname(out), 'words.js'), 'window.WORDS=' + json + ';\nwindow.TURNS=' + JSON.stringify(turnsFromWords(words)) + ';\n');
-  writeFileSync(join(dirname(out), 'words.json'), json + '\n');
-  console.log('Narration saved to ' + out + ' with ' + segments.length + ' words.');
+  saveWords(dirname(out), words);
+  console.log('Narration saved to ' + out + ' with ' + words.length + ' words. Without FFmpeg, the pauses stay as they came.');
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

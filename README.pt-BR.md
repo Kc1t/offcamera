@@ -18,10 +18,10 @@ Instale a skill offcamera para mim: https://github.com/Kc1t/offcamera
 
 1. Veja qual IA você é e qual é o meu sistema. Coloque a skill na sua pasta de skills, com o nome offcamera. Se eu não tiver o Git, baixe o ZIP.
 2. Leia a parte "Setup" do SKILL.md dela e instale o que faltar no meu computador, como o Node.js e o FFmpeg. Avise-me antes de instalar cada programa.
-3. Quando estiver tudo pronto, mande-me o link para criar a conta na Fish Audio, caso eu não tenha, e o link para criar a chave. Depois pergunte se pode abrir o arquivo .env, onde eu vou colar a chave.
-4. Depois que eu colar a chave e salvar, teste e diga se funcionou.
+3. Conecte o MCP da Fish Audio, que faz a voz. Mande-me o link para criar a conta, caso eu não tenha, e abra a página de login para mim.
+4. Se eu precisar fechar e abrir você, avise-me e diga o que digitar para continuar. No fim, teste e diga se funcionou.
 
-Eu não sou programador: use palavras simples e explique um passo por vez. Nunca peça a minha chave no chat.
+Eu não sou programador: use palavras simples e explique um passo por vez. Nunca peça a minha senha no chat.
 ```
 
 </details>
@@ -34,21 +34,19 @@ Install the offcamera skill for me: https://github.com/Kc1t/offcamera
 
 1. Check which AI you are and which system I use. Put the skill in your own skills folder, named offcamera. If I don't have Git, download the ZIP.
 2. Read the "Setup" part of its SKILL.md and install whatever is missing on my computer, like Node.js and FFmpeg. Tell me before each program.
-3. When everything is ready, send me the link to create a Fish Audio account, in case I don't have one, and the link to create the key. Then ask me if you can open the .env file, where I will paste the key.
-4. After I paste it and save, test it and tell me if it worked.
+3. Connect the Fish Audio MCP, which makes the voice. Send me the link to create an account, in case I don't have one, and open the sign-in page for me.
+4. If I need to close and reopen you, tell me and say what to type to continue. At the end, test it and tell me if it worked.
 
-I'm not a programmer: use simple words, one step at a time. Never ask for my key in the chat.
+I'm not a programmer: use simple words, one step at a time. Never ask for my password in the chat.
 ```
 
 </details>
 
-Quando ela perguntar do arquivo `.env`:
+Quando ela falar da Fish Audio:
 
-1. Ainda não tem conta na Fish Audio? [Crie por aqui](https://fish.audio/?fpr=wl1ol9) (link de afiliado).
-2. Crie uma chave em [fish.audio/app/developers/api-keys](https://fish.audio/app/developers/api-keys), do tipo **Scoped**, com a permissão **Standard Inference**.
-3. Diga que sim, cole a chave no arquivo que abriu, depois de `FISH_API_KEY=`, e salve.
-4. Avise a IA que salvou. Ela confere se está tudo funcionando.
-5. Feche e abra a sua IA.
+1. Ainda não tem conta? [Crie por aqui](https://fish.audio/?fpr=wl1ol9) (link de afiliado).
+2. Feche e abra a sua IA quando ela pedir e digite `/offcamera setup`.
+3. A página da Fish abre no navegador: entre na conta e clique em **Allow**. Ela pode pedir um código que chega no seu e-mail. Não tem chave para copiar.
 
 ## Estilos
 
@@ -73,14 +71,14 @@ As prévias não têm som. Para ouvir a narração, rode `npm run examples` depo
 
 ## Instalar na mão
 
-Você precisa do [Node.js 22 ou mais novo](https://nodejs.org) e, para o estilo quadro e o MP4, do [FFmpeg](https://ffmpeg.org/download.html). O [Git](https://git-scm.com/downloads) é opcional: sem ele, baixe o [ZIP](https://github.com/Kc1t/offcamera/archive/refs/heads/main.zip), extraia, renomeie a pasta para `offcamera` e mova para a pasta de skills.
+Você precisa do [Node.js 22 ou mais novo](https://nodejs.org) e do [FFmpeg](https://ffmpeg.org/download.html). O [Git](https://git-scm.com/downloads) é opcional: sem ele, baixe o [ZIP](https://github.com/Kc1t/offcamera/archive/refs/heads/main.zip), extraia, renomeie a pasta para `offcamera` e mova para a pasta de skills.
 
 Mac e Linux:
 
 ```sh
 git clone https://github.com/Kc1t/offcamera.git ~/.claude/skills/offcamera
 cd ~/.claude/skills/offcamera
-npm run setup
+npm install
 ```
 
 Windows (PowerShell):
@@ -88,10 +86,21 @@ Windows (PowerShell):
 ```powershell
 git clone https://github.com/Kc1t/offcamera.git "$HOME\.claude\skills\offcamera"
 cd "$HOME\.claude\skills\offcamera"
-npm run setup
+npm install
 ```
 
-O `npm run setup` instala as dependências, abre o `.env` no VS Code (ou no seu editor de texto) e espera. Cole a chave, salve, e ele testa tudo. Depois, o `npm run check` diz o que falta e qual comando resolve. Se você não tem Chrome nem Edge, rode também `npx playwright install chromium`.
+Depois, conecte a Fish Audio. O segundo comando abre a página de login no navegador:
+
+```sh
+claude mcp add --scope user --transport http fish-audio https://api.fish.audio/mcp
+claude mcp login fish-audio
+```
+
+No Codex é um comando só: `codex mcp add fish-audio --url https://api.fish.audio/mcp`. Para outras IAs, veja o [guia da Fish](https://docs.fish.audio/overview/mcp).
+
+O `npm run check` diz o que falta no seu computador e qual comando resolve. Se você não tem Chrome nem Edge, rode também `npx playwright install chromium`.
+
+**Prefere uma chave da API?** O `npm run setup` abre o `.env` para você colar. [Crie a chave aqui](https://fish.audio/app/developers/api-keys/), do tipo **Scoped**, com a permissão **Standard Inference**. A chave gasta só o saldo da API, não os créditos do site.
 
 ### Outras IAs
 
@@ -107,7 +116,7 @@ O `npm run setup` instala as dependências, abre o `.env` no VS Code (ou no seu 
 /offcamera a história do vírus que parou hospitais em 2017
 ```
 
-Só o assunto basta. A IA escolhe o estilo e a voz, mostra o roteiro e o preço da narração e espera o seu ok antes de gastar. Quer algo específico? Diga no pedido: "estilo quadro, vertical, 60 segundos". O vídeo sai no idioma do pedido.
+Só o assunto basta. A IA escolhe o estilo e a voz, mostra o roteiro e o preço da narração e espera o seu ok antes de gastar. Depois abre o vídeo no navegador e só exporta o MP4 quando você aprovar. Quer algo específico? Diga no pedido: "estilo quadro, vertical, 60 segundos". O vídeo sai no idioma do pedido.
 
 ## Vozes
 
@@ -119,7 +128,7 @@ Só o assunto basta. A IA escolhe o estilo e a voz, mostra o roteiro e o preço 
 | `calmo` | `calm` | tom lento e sério |
 | `mulher` | `woman` | narração feminina |
 
-Para usar outra, copie o ID na biblioteca da Fish e passe no lugar do nome, ou acrescente em [voice/voices.json](voice/voices.json). Antes, confira os direitos: há clones de personagens e de pessoas reais na biblioteca.
+Para usar outra, abra a voz na [biblioteca da Fish](https://fish.audio/discovery/), copie o link e diga para a sua IA: "use esta voz". Antes, confira os direitos: há clones de personagens e de pessoas reais na biblioteca.
 
 No roteiro, a direção vai entre colchetes:
 
@@ -130,7 +139,7 @@ No roteiro, a direção vai entre colchetes:
 
 ## Quanto custa
 
-A offcamera é grátis. No S3 Pro, a Fish cobra US$ 15 por milhão de bytes de texto. Uma narração de 40 segundos tem entre 750 e 950 bytes: pouco mais de um centavo de dólar. [Preço oficial](https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits).
+A offcamera é grátis. No S3 Pro, a Fish cobra US$ 15 por milhão de bytes de texto. Uma narração de 40 segundos tem entre 750 e 950 bytes: pouco mais de um centavo de dólar. Com a conexão da Fish, os créditos da sua conta pagam primeiro, um por byte, e o saldo da API cobre o resto. No plano grátis, mudar a velocidade da voz exige saldo da API. [Preço oficial](https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits).
 
 O áudio do plano grátis do site é só para uso não comercial. Confira as [condições da Fish](https://fish.audio/plan/) antes de monetizar.
 
@@ -140,8 +149,9 @@ O áudio do plano grátis do site é só para uso não comercial. Confira as [co
 | --- | --- |
 | Qualquer erro na instalação | `npm run check` |
 | `/offcamera` não aparece | Feche e abra o Claude Code. A pasta tem que ser `.claude/skills/offcamera`. |
-| HTTP 401 ao narrar | Chave errada: crie outra e rode `npm run setup`, ou peça `/offcamera setup`. |
-| HTTP 402 ao narrar | Falta saldo de API na Fish. Ele é separado dos créditos do site. Conta nova pode ganhar um pouco em [Get Started](https://fish.audio/app/developers/get-started/); se não, coloque em [Billing](https://fish.audio/app/developers/billing/). |
+| A IA não acha a Fish Audio | Feche e abra a IA e peça `/offcamera setup`. |
+| HTTP 401 com chave | Chave errada: crie outra e rode `npm run setup`. |
+| HTTP 402 com chave, ou créditos insuficientes | Falta saldo de API na Fish. Ele é separado dos créditos do site. Conta nova pode ganhar um pouco em [Get Started](https://fish.audio/app/developers/get-started/); se não, coloque em [Billing](https://fish.audio/app/developers/billing/). |
 | A voz lê um nome errado | Escreva como se fala, só no `script.txt`. Exemplo: "Clód" para Claude. |
 
 ## Fazendo na mão

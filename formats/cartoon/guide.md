@@ -53,7 +53,7 @@ A beat inherits what it does not mention.
 ## Places, props and animals
 
 - `place(g, { wall, floor, base, y })` paints the room. Change the colors in every scene.
-- `prop(g, name, { x, y, scale })`: `rug`, `window`, `plant`, `lamp`, `sofa`, `table`, `screen`, `laptop`, `shelf`, `clock`, `bed`, `tree`, `building`, `cloud`, `sun`, `mic`, `mug`, `phone`. `screen` takes `paint: (g, w, h) => {}` to draw inside it. `window` takes `night: true`.
+- `prop(g, name, { x, y, scale })`: `rug`, `window`, `plant`, `lamp`, `sofa`, `table`, `screen`, `laptop`, `shelf`, `clock`, `bed`, `tree`, `building`, `cloud`, `sun`, `mic`, `mug`, `phone`. `screen` takes `paint: (g, w, h) => {}` to draw inside it: the origin is the bottom center of the screen, so x goes from `-w / 2` to `w / 2` and y from `-h` to 0. `window` takes `night: true`.
 - `pet(g, T, { kind: 'dog' }, { x, y, scale, beats })`: `dog` or `cat`, with `fur`, `ear`, `light` and `collar`.
 - `camera(g, T, [[time, x, y, scale]], paint)` travels between keys. Everything drawn in `paint` moves together.
 - `word(g, T - at('word'), 'Text', { x, y, size, color })` and `count(...)` with `{ to: 29 }` write in Poppins Bold.
