@@ -22,8 +22,15 @@ Follow this when the person asks for `setup`, when you are installing the skill 
    - A terminal that was already open does not see a new program. In PowerShell, reload it with `$env:Path = [Environment]::GetEnvironmentVariable('Path','Machine') + ';' + [Environment]::GetEnvironmentVariable('Path','User')`. If it still is not found, ask the person to close and reopen the AI.
    - If PowerShell blocks `npm` because scripts are disabled, use `npm.cmd` with the same arguments. Do not change the execution policy.
 4. **Dependencies.** Run `npm install` in this folder, then `npm run check`. Everything should be ok; the Fish key is optional. If the browser is missing, run `npx playwright install chromium`.
-5. **Fish Audio.** The voice comes from the Fish connection (MCP): the person only signs in, without a key. If you already have the Fish `text_to_speech` tool, go to step 6. First add the server:
-   - Claude Code: `claude mcp add --scope user --transport http fish-audio https://api.fish.audio/mcp`. Then ask the person to close and reopen Claude Code and type `/offcamera setup`: the skill and the connection only show up in a new session.
+5. **Fish Audio.** The voice comes from the Fish connection (MCP): the person only signs in, without a key. If you already have the Fish `text_to_speech` tool, go to step 6. First install it:
+   - Claude Code: run `claude plugin marketplace add fishaudio/fish-audio-plugin`, then `claude plugin install fish-audio@fish-audio`. Then ask the person to type these, one at a time, and tell you when it is done. You cannot type them, and nothing has to be closed:
+
+     ```text
+     /reload-skills
+     /reload-plugins --force
+     ```
+
+     If the plugin fails, for example without Git, or if a command does not exist in this version or in the desktop app: run `claude mcp add --scope user --transport http fish-audio https://api.fish.audio/mcp` when the plugin is not installed, then ask the person to close and reopen Claude Code and type `/offcamera setup`. Never leave both the plugin and the separate server.
    - Codex: `codex mcp add fish-audio --url https://api.fish.audio/mcp`. It opens the sign-in page, so send the message below before running it. Then ask the person to open a new session.
    - Antigravity: `agy mcp add --type http fish-audio https://api.fish.audio/mcp`. Then the person reopens it, types `/mcp`, picks `fish-audio`, chooses **Authenticate** and pastes the code from the browser there.
    - Another AI: follow https://docs.fish.audio/overview/mcp.
@@ -35,7 +42,7 @@ Follow this when the person asks for `setup`, when you are installing the skill 
    > 2. With the account ready, I open the Fish sign-in page in your browser. You sign in and press **Allow**. Fish may ask for a 6-digit code it sends to your email.
    > 3. Can I open it?
 
-   In Claude Code, after the yes, call the `authenticate` tool of the `fish-audio` server. If it returns a link, send it to the person. Without that tool, the person types `/mcp`, picks `fish-audio` and chooses **Authenticate**. Do not run `claude mcp login` yourself: it only works in a terminal the person types in.
+   In Claude Code, after the yes, call the `authenticate` tool of the Fish server, whose name has `fish-audio` in it. If it returns a link, send it to the person. Without that tool, the person types `/mcp`, picks `fish-audio` and chooses **Authenticate**. Do not run `claude mcp login` yourself: it only works in a terminal the person types in.
    Never ask for a password or a code in the chat, and never type them for the person.
    **Plan B, a key.** If the AI has no MCP, or the person prefers it: create a key at https://fish.audio/app/developers/api-keys/ (type Scoped, permission Standard Inference), then run `npm run setup`, which opens `.env` for the person to paste it. A key only spends API credit. Never read `.env` and never ask for the key in the chat.
 6. **Test.** Run `npm run check` and call `get_credit_balance` of Fish, which is free. Tell the person, in plain words, that it is connected and how much credit there is, and give one example request to try.

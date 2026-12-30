@@ -18,8 +18,9 @@ Instale a skill offcamera para mim: https://github.com/Kc1t/offcamera
 
 1. Veja qual IA você é e qual é o meu sistema. Coloque a skill na sua pasta de skills, com o nome offcamera. Se eu não tiver o Git, baixe o ZIP.
 2. Leia a parte "Setup" do SKILL.md dela e instale o que faltar no meu computador, como o Node.js e o FFmpeg. Avise-me antes de instalar cada programa.
-3. Conecte o MCP da Fish Audio, que faz a voz. Mande-me o link para criar a conta, caso eu não tenha, e abra a página de login para mim.
-4. Se eu precisar fechar e abrir você, avise-me e diga o que digitar para continuar. No fim, teste e diga se funcionou.
+3. Instale também o plugin da Fish Audio, que faz a voz pelo MCP: https://github.com/fishaudio/fish-audio-plugin
+4. Peça para eu recarregar as skills e os plugins e diga exatamente o que digitar.
+5. Mande-me o link para criar a conta na Fish Audio, caso eu não tenha, e abra a página de login para mim. No fim, teste e diga se funcionou.
 
 Eu não sou programador: use palavras simples e explique um passo por vez. Nunca peça a minha senha no chat.
 ```
@@ -34,8 +35,9 @@ Install the offcamera skill for me: https://github.com/Kc1t/offcamera
 
 1. Check which AI you are and which system I use. Put the skill in your own skills folder, named offcamera. If I don't have Git, download the ZIP.
 2. Read the "Setup" part of its SKILL.md and install whatever is missing on my computer, like Node.js and FFmpeg. Tell me before each program.
-3. Connect the Fish Audio MCP, which makes the voice. Send me the link to create an account, in case I don't have one, and open the sign-in page for me.
-4. If I need to close and reopen you, tell me and say what to type to continue. At the end, test it and tell me if it worked.
+3. Also install the Fish Audio plugin, which makes the voice through MCP: https://github.com/fishaudio/fish-audio-plugin
+4. Ask me to reload the skills and the plugins, and tell me exactly what to type.
+5. Send me the link to create a Fish Audio account, in case I don't have one, and open the sign-in page for me. At the end, test it and tell me if it worked.
 
 I'm not a programmer: use simple words, one step at a time. Never ask for my password in the chat.
 ```
@@ -45,7 +47,7 @@ I'm not a programmer: use simple words, one step at a time. Never ask for my pas
 Quando ela falar da Fish Audio:
 
 1. Ainda não tem conta? [Crie por aqui](https://fish.audio/?fpr=wl1ol9) (link de afiliado).
-2. Feche e abra a sua IA quando ela pedir e digite `/offcamera setup`.
+2. No Claude Code, digite `/reload-skills` e depois `/reload-plugins --force` quando ela pedir. Não precisa fechar nada. Nas outras IAs, abra uma conversa nova.
 3. A página da Fish abre no navegador: entre na conta e clique em **Allow**. Ela pode pedir um código que chega no seu e-mail. Não tem chave para copiar.
 
 ## Estilos
@@ -89,14 +91,14 @@ cd "$HOME\.claude\skills\offcamera"
 npm install
 ```
 
-Depois, conecte a Fish Audio. O segundo comando abre a página de login no navegador:
+Depois, instale o plugin oficial da Fish Audio, abra o Claude Code e peça `/offcamera setup` para entrar na conta:
 
 ```sh
-claude mcp add --scope user --transport http fish-audio https://api.fish.audio/mcp
-claude mcp login fish-audio
+claude plugin marketplace add fishaudio/fish-audio-plugin
+claude plugin install fish-audio@fish-audio
 ```
 
-No Codex é um comando só: `codex mcp add fish-audio --url https://api.fish.audio/mcp`. Para outras IAs, veja o [guia da Fish](https://docs.fish.audio/overview/mcp).
+Sem o Git, use `claude mcp add --scope user --transport http fish-audio https://api.fish.audio/mcp` no lugar. No Codex é um comando só: `codex mcp add fish-audio --url https://api.fish.audio/mcp`. Para outras IAs, veja o [guia da Fish](https://docs.fish.audio/overview/mcp).
 
 O `npm run check` diz o que falta no seu computador e qual comando resolve. Se você não tem Chrome nem Edge, rode também `npx playwright install chromium`.
 
