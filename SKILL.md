@@ -22,7 +22,14 @@ Follow this when the person asks for `setup`, when you are installing the skill 
    - A terminal that was already open does not see a new program. In PowerShell, reload it with `$env:Path = [Environment]::GetEnvironmentVariable('Path','Machine') + ';' + [Environment]::GetEnvironmentVariable('Path','User')`. If it still is not found, ask the person to close and reopen the AI.
    - If PowerShell blocks `npm` because scripts are disabled, use `npm.cmd` with the same arguments. Do not change the execution policy.
 4. **Dependencies.** Run `npm install` in this folder, then `npm run check`. Only the key should be missing. If the browser is missing too, run `npx playwright install chromium`.
-5. **Key.** Ask if you can open the `.env` file for the person to paste the key. After the yes, run `npm run setup`: it creates `.env` and opens it in VS Code or in the text editor of the system. Give the link to create the key, https://fish.audio/app/developers/api-keys (type Scoped, permission Standard Inference), and ask the person to paste it after `FISH_API_KEY=`, save and tell you. Never read `.env` and never ask for the key in the chat.
+5. **Key.** Send this message, in the person's language, with the full links:
+
+   > Everything is installed. Only the voice key is missing.
+   > 1. No Fish Audio account yet? Create one here: https://fish.audio/auth/signup/
+   > 2. With the account ready, open this link and create the key: https://fish.audio/app/developers/api-keys/ (type Scoped, permission Standard Inference). Copy it and do not send it here.
+   > 3. Can I open the `.env` file for you to paste the key?
+
+   After the yes, run `npm run setup`: it creates `.env` and opens it in VS Code or in the text editor of the system. Ask the person to paste the key after `FISH_API_KEY=`, save and tell you. Never read `.env` and never ask for the key in the chat.
 6. **Test.** Run `npm run check` and explain the result in plain words. If this was a new installation, ask the person to close and reopen the AI, and give one example request to try.
 
 ## Short requests

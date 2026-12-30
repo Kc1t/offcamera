@@ -6,6 +6,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { localKey } from './voice/narrate.mjs';
 
 const root = fileURLToPath(new URL('.', import.meta.url));
+const SIGNUP_PAGE = 'https://fish.audio/auth/signup/';
 const KEYS_PAGE = 'https://fish.audio/app/developers/api-keys';
 const WAIT_MINUTES = 15;
 
@@ -85,8 +86,9 @@ async function main() {
     let opened;
     for (const editor of editors(file)) if (await launch(editor)) { opened = editor.name; break; }
     console.log('\n' + (before ? 'Fish rejected the key in .env.' : 'The .env file is ready.') + (opened ? ' It is open in ' + opened + '.' : ' Open it in any text editor.'));
-    console.log('  1. Create a key at ' + KEYS_PAGE + ' (type Scoped, permission Standard Inference)');
-    console.log('  2. Paste it right after FISH_API_KEY= and save');
+    console.log('  1. No Fish Audio account yet? Create one at ' + SIGNUP_PAGE);
+    console.log('  2. Create a key at ' + KEYS_PAGE + ' (type Scoped, permission Standard Inference)');
+    console.log('  3. Paste it right after FISH_API_KEY= and save');
     console.log('  Fish API credit is separate from the site credits. New accounts may get some at https://fish.audio/app/developers/get-started/');
     console.log('  File: ' + file);
     if (!process.stdin.isTTY) {

@@ -18,7 +18,7 @@ Instale a skill offcamera para mim: https://github.com/Kc1t/offcamera
 
 1. Veja qual IA você é e qual é o meu sistema. Coloque a skill na sua pasta de skills, com o nome offcamera. Se eu não tiver o Git, baixe o ZIP.
 2. Leia a parte "Setup" do SKILL.md dela e instale o que faltar no meu computador, como o Node.js e o FFmpeg. Avise-me antes de instalar cada programa.
-3. Quando estiver tudo pronto, pergunte se pode abrir o arquivo .env, onde eu vou colar a minha chave da Fish Audio.
+3. Quando estiver tudo pronto, mande-me o link para criar a conta na Fish Audio, caso eu não tenha, e o link para criar a chave. Depois pergunte se pode abrir o arquivo .env, onde eu vou colar a chave.
 4. Depois que eu colar a chave e salvar, teste e diga se funcionou.
 
 Eu não sou programador: use palavras simples e explique um passo por vez. Nunca peça a minha chave no chat.
@@ -34,7 +34,7 @@ Install the offcamera skill for me: https://github.com/Kc1t/offcamera
 
 1. Check which AI you are and which system I use. Put the skill in your own skills folder, named offcamera. If I don't have Git, download the ZIP.
 2. Read the "Setup" part of its SKILL.md and install whatever is missing on my computer, like Node.js and FFmpeg. Tell me before each program.
-3. When everything is ready, ask me if you can open the .env file, where I will paste my Fish Audio key.
+3. When everything is ready, send me the link to create a Fish Audio account, in case I don't have one, and the link to create the key. Then ask me if you can open the .env file, where I will paste the key.
 4. After I paste it and save, test it and tell me if it worked.
 
 I'm not a programmer: use simple words, one step at a time. Never ask for my key in the chat.
@@ -44,10 +44,11 @@ I'm not a programmer: use simple words, one step at a time. Never ask for my key
 
 Quando ela perguntar do arquivo `.env`:
 
-1. Crie uma chave em [fish.audio/app/developers/api-keys](https://fish.audio/app/developers/api-keys), do tipo **Scoped**, com a permissão **Standard Inference**.
-2. Diga que sim, cole a chave no arquivo que abriu, depois de `FISH_API_KEY=`, e salve.
-3. Avise a IA que salvou. Ela confere se está tudo funcionando.
-4. Feche e abra a sua IA.
+1. Ainda não tem conta na Fish Audio? [Crie por aqui](https://fish.audio/auth/signup/).
+2. Crie uma chave em [fish.audio/app/developers/api-keys](https://fish.audio/app/developers/api-keys), do tipo **Scoped**, com a permissão **Standard Inference**.
+3. Diga que sim, cole a chave no arquivo que abriu, depois de `FISH_API_KEY=`, e salve.
+4. Avise a IA que salvou. Ela confere se está tudo funcionando.
+5. Feche e abra a sua IA.
 
 ## Estilos
 
